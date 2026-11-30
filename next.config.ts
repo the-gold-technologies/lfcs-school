@@ -14,6 +14,16 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "6mb",
     },
   },
+  async headers() {
+    return [
+      // Build assets (JS/CSS chunks) must stay crawlable so Google can render pages,
+      // but they should never appear in search results. Never Disallow /_next/ in robots.txt.
+      {
+        source: "/_next/static/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Many apps encode "&" as "%26" when sharing links; send those to the real page.

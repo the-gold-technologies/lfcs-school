@@ -42,6 +42,7 @@ export const viewport: Viewport = {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import RawHeadTags from "@/components/RawHeadTags";
 
 export default async function RootLayout({
   children,
@@ -53,13 +54,15 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} ${satisfy.variable} antialiased`}>
+      <head>
+        <RawHeadTags html={site.customHeaderScripts} />
+      </head>
       <body className="font-sans min-h-screen flex flex-col bg-white text-gray-900">
         {gtmId && (
           <noscript>
             <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
           </noscript>
         )}
-        {site.customHeaderScripts && <div hidden dangerouslySetInnerHTML={{ __html: site.customHeaderScripts }} />}
         <SmoothScroll>
           <Header
             links={navLinks}

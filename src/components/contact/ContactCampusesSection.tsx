@@ -2,15 +2,25 @@ import { MapPin, Globe, ArrowUpRight } from "lucide-react";
 import type { Campus, SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-export default function ContactCampusesSection({ data, schools }: { data: SectionContent; schools: Campus[] }) {
+export default function ContactCampusesSection({
+  data,
+  schools,
+}: {
+  data: SectionContent;
+  schools: Campus[];
+}) {
   return (
     <section className="pt-8 pb-32 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">{data.tagline}</span>
+          <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">
+            {data.tagline}
+          </span>
           <h2 className="font-serif text-[28px] md:text-[38px] font-medium text-[#0a192f] leading-tight mb-4">
             {data.headline}{" "}
-            <span className="font-script text-[#832646] text-[32px] md:text-[44px]">{data.scriptAccent}</span>
+            <span className="font-script text-[#832646] text-[32px] md:text-[44px]">
+              {data.scriptAccent}
+            </span>
           </h2>
           <p className="whitespace-pre-line text-gray-600 text-[14.5px] leading-relaxed">
             {data.subtitle}
@@ -35,7 +45,9 @@ export default function ContactCampusesSection({ data, schools }: { data: Sectio
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a192f] via-[#0a192f]/60 to-transparent"></div>
 
               <div className="relative z-10">
-                <h3 className="font-serif text-[20px] font-medium text-white mb-1.5 leading-tight">{school.name}</h3>
+                <h3 className="font-serif text-[20px] font-medium text-white mb-1.5 leading-tight">
+                  {school.name}
+                </h3>
 
                 <div className="flex items-start gap-2 text-[12.5px] text-white/85 leading-snug mb-3">
                   <MapPin className="w-3.5 h-3.5 text-[#dfae19] mt-0.5 shrink-0" strokeWidth={2} />

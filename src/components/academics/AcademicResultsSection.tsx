@@ -17,14 +17,14 @@ const RibbonTitle = ({ children }: { children: React.ReactNode }) => (
       {children}
     </div>
     {/* Left Ribbon Tail */}
-    <div 
-      className="absolute top-3 -left-4 w-6 h-[44px] bg-[#6a1526] -z-10" 
-      style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%, 35% 50%, 0 0)' }}
+    <div
+      className="absolute top-3 -left-4 w-6 h-[44px] bg-[#6a1526] -z-10"
+      style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%, 35% 50%, 0 0)" }}
     />
     {/* Right Ribbon Tail */}
-    <div 
-      className="absolute top-3 -right-4 w-6 h-[44px] bg-[#6a1526] -z-10" 
-      style={{ clipPath: 'polygon(0 0, 0 100%, 100% 100%, 65% 50%, 100% 0)' }}
+    <div
+      className="absolute top-3 -right-4 w-6 h-[44px] bg-[#6a1526] -z-10"
+      style={{ clipPath: "polygon(0 0, 0 100%, 100% 100%, 65% 50%, 100% 0)" }}
     />
   </div>
 );
@@ -35,13 +35,13 @@ const RankRibbon = ({ label }: { label: string }) => (
     <div className="bg-[#9c1f38] text-white font-semibold py-1 px-2 text-[11px] relative z-10 text-center">
       {label}
     </div>
-    <div 
-      className="absolute top-1.5 -left-2 w-4 h-[28px] bg-[#6a1526] -z-10" 
-      style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%, 40% 50%, 0 0)' }}
+    <div
+      className="absolute top-1.5 -left-2 w-4 h-[28px] bg-[#6a1526] -z-10"
+      style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%, 40% 50%, 0 0)" }}
     />
-    <div 
-      className="absolute top-1.5 -right-2 w-4 h-[28px] bg-[#6a1526] -z-10" 
-      style={{ clipPath: 'polygon(0 0, 0 100%, 100% 100%, 60% 50%, 100% 0)' }}
+    <div
+      className="absolute top-1.5 -right-2 w-4 h-[28px] bg-[#6a1526] -z-10"
+      style={{ clipPath: "polygon(0 0, 0 100%, 100% 100%, 60% 50%, 100% 0)" }}
     />
   </div>
 );
@@ -55,7 +55,13 @@ const FeaturedTopper = ({ topper, badge }: { topper: Topper; badge: string }) =>
         1st
       </div>
       <div className="absolute inset-1.5 rounded-full overflow-hidden bg-gray-100">
-        <img loading="lazy" decoding="async" src={sizedImage(topper.image, 300)} alt={topper.name} className="w-full h-full object-cover object-top" />
+        <img
+          loading="lazy"
+          decoding="async"
+          src={sizedImage(topper.image, 300)}
+          alt={topper.name}
+          className="w-full h-full object-cover object-top"
+        />
       </div>
     </div>
     <RankRibbon label={badge} />
@@ -68,15 +74,35 @@ const TopperCard = ({ topper }: { topper: Topper }) => (
   <div className="flex flex-col items-center text-center">
     <div className="relative w-20 h-20 sm:w-[88px] sm:h-[88px] rounded-full p-[3px] bg-gradient-to-br from-[#dfae19] to-[#f5d77a] shadow-sm">
       <div className="w-full h-full rounded-full overflow-hidden bg-gray-100 border-2 border-white">
-        <img loading="lazy" decoding="async" src={sizedImage(topper.image, 200)} alt={topper.name} className="w-full h-full object-cover object-top" />
+        <img
+          loading="lazy"
+          decoding="async"
+          src={sizedImage(topper.image, 200)}
+          alt={topper.name}
+          className="w-full h-full object-cover object-top"
+        />
       </div>
     </div>
-    <div className="text-[17px] font-bold text-[#9c1f38] leading-tight mt-2.5">{topper.percent}</div>
+    <div className="text-[17px] font-bold text-[#9c1f38] leading-tight mt-2.5">
+      {topper.percent}
+    </div>
     <div className="text-gray-600 text-[12px] font-medium leading-snug mt-0.5">{topper.name}</div>
   </div>
 );
 
-const ClassToppersBlock = ({ title, exam, badge, toppers, gridCols }: { title: string; exam: string; badge: string; toppers: Topper[]; gridCols: string }) => {
+const ClassToppersBlock = ({
+  title,
+  exam,
+  badge,
+  toppers,
+  gridCols,
+}: {
+  title: string;
+  exam: string;
+  badge: string;
+  toppers: Topper[];
+  gridCols: string;
+}) => {
   if (!toppers.length) return null;
   const [first, ...rest] = toppers;
   return (
@@ -84,26 +110,36 @@ const ClassToppersBlock = ({ title, exam, badge, toppers, gridCols }: { title: s
       <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-full flex justify-center">
         <RibbonTitle>{title}</RibbonTitle>
       </div>
-      <p className="whitespace-pre-line text-center text-[13px] font-semibold text-gray-500 tracking-wide mb-8">{exam}</p>
+      <p className="whitespace-pre-line text-center text-[13px] font-semibold text-gray-500 tracking-wide mb-8">
+        {exam}
+      </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         <div className="lg:col-span-3 lg:border-r border-[#dfae19]/30 lg:pr-6">
           <FeaturedTopper topper={first} badge={badge} />
         </div>
         <div className={`lg:col-span-9 grid ${gridCols} gap-x-4 gap-y-8`}>
-          {rest.map((t, i) => <TopperCard key={i} topper={t} />)}
+          {rest.map((t, i) => (
+            <TopperCard key={i} topper={t} />
+          ))}
         </div>
       </div>
     </div>
   );
 };
 
-
-export default function AcademicResultsSection({ data, toppersX, toppersXII }: { data: SectionContent; toppersX: Topper[]; toppersXII: Topper[] }) {
+export default function AcademicResultsSection({
+  data,
+  toppersX,
+  toppersXII,
+}: {
+  data: SectionContent;
+  toppersX: Topper[];
+  toppersXII: Topper[];
+}) {
   const stats = data.stats as { value: string; label: string }[];
   return (
     <section className="py-16 bg-white relative overflow-hidden font-sans">
-      
       {/* Decorative BG stars & dots */}
       <div className="absolute top-20 left-10 text-[#dfae19] opacity-30">
         <Star className="w-8 h-8" />
@@ -116,25 +152,36 @@ export default function AcademicResultsSection({ data, toppersX, toppersXII }: {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
-        
         {/* Top Header */}
         <div className="text-center mb-12 relative z-10">
           <div className="inline-flex items-center gap-2 border border-[#9c1f38]/30 rounded-full px-4 py-1 mb-6 bg-white shadow-sm">
             <GraduationCap className="w-4 h-4 text-[#9c1f38]" />
-            <span className="text-[#9c1f38] font-bold text-[11px] tracking-widest uppercase">{data.tagline}</span>
+            <span className="text-[#9c1f38] font-bold text-[11px] tracking-widest uppercase">
+              {data.tagline}
+            </span>
           </div>
-          
+
           <h2 className="font-serif text-[34px] md:text-[44px] font-medium text-[#0a192f] leading-tight mb-6">
             {data.headline} <br className="hidden md:block" />
             <span className="font-script text-[#dfae19] text-[38px] md:text-[54px] relative inline-block -my-4 pr-3">
               {data.scriptAccent}
-              <svg className="absolute bottom-[4px] left-0 w-full h-[6px]" viewBox="0 0 100 10" preserveAspectRatio="none">
-                <path d="M2 7 Q 50 12 98 3" stroke="#dfae19" strokeWidth="3" fill="none" strokeLinecap="round" />
+              <svg
+                className="absolute bottom-[4px] left-0 w-full h-[6px]"
+                viewBox="0 0 100 10"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 7 Q 50 12 98 3"
+                  stroke="#dfae19"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeLinecap="round"
+                />
               </svg>
             </span>{" "}
             {data.headlineSuffix}
           </h2>
-          
+
           <p className="whitespace-pre-line text-gray-600 text-[14px] md:text-[16px] leading-relaxed max-w-3xl mx-auto">
             {data.subtitle}
           </p>
@@ -142,7 +189,6 @@ export default function AcademicResultsSection({ data, toppersX, toppersXII }: {
 
         {/* Stats Bar */}
         <div className="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 mb-16 relative z-10">
-          
           {stats.map(({ value, label }, i) => {
             // "97%" keeps its smaller percent sign
             const percent = value.endsWith("%");
@@ -170,7 +216,9 @@ export default function AcademicResultsSection({ data, toppersX, toppersXII }: {
         <div className="flex items-center justify-center gap-4 mb-10">
           <div className="h-px bg-gradient-to-r from-transparent to-[#dfae19] w-24 md:w-48"></div>
           <Star className="w-4 h-4 text-[#dfae19] fill-[#dfae19]" />
-          <h3 className="text-[#9c1f38] font-bold text-[18px] tracking-widest uppercase">{data.achieversHeading}</h3>
+          <h3 className="text-[#9c1f38] font-bold text-[18px] tracking-widest uppercase">
+            {data.achieversHeading}
+          </h3>
           <Star className="w-4 h-4 text-[#dfae19] fill-[#dfae19]" />
           <div className="h-px bg-gradient-to-l from-transparent to-[#dfae19] w-24 md:w-48"></div>
         </div>
@@ -192,7 +240,6 @@ export default function AcademicResultsSection({ data, toppersX, toppersXII }: {
             gridCols="grid-cols-2 sm:grid-cols-3 md:grid-cols-6"
           />
         </div>
-
       </div>
     </section>
   );

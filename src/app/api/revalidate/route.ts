@@ -9,7 +9,9 @@ export async function POST(request: Request) {
 
   const body = await request.json().catch(() => null);
   const tags: unknown[] = Array.isArray(body?.tags) ? body.tags : [];
-  const valid = tags.filter((t): t is string => typeof t === "string" && t.length > 0 && t.length <= 256);
+  const valid = tags.filter(
+    (t): t is string => typeof t === "string" && t.length > 0 && t.length <= 256,
+  );
   // Expire immediately so the next visit (e.g. the admin checking their edit) gets fresh content
   for (const tag of valid) revalidateTag(tag, { expire: 0 });
 

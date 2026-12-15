@@ -5,14 +5,18 @@ import type { SectionContent } from "@/lib/content";
 const profileIcons = [HeartHandshake, Users, Building2, Wallet, ShieldCheck];
 
 export default function PartnerRequirementsSection({ data }: { data: SectionContent }) {
-  const profile = (data.profile as { title: string; desc: string; color: string }[]).map((p, i) => ({
-    ...p,
-    icon: profileIcons[i % profileIcons.length],
-  }));
+  const profile = (data.profile as { title: string; desc: string; color: string }[]).map(
+    (p, i) => ({
+      ...p,
+      icon: profileIcons[i % profileIcons.length],
+    }),
+  );
   const eligibilityPending = (data.criteria as { title: string }[]).map((c) => c.title);
   return (
     <section id="requirements" className="relative py-16 bg-[#fdfcfc] scroll-mt-24">
-      <img loading="lazy" decoding="async"
+      <img
+        loading="lazy"
+        decoding="async"
         src="/decorative_left_top.webp"
         alt=""
         aria-hidden="true"
@@ -20,13 +24,25 @@ export default function PartnerRequirementsSection({ data }: { data: SectionCont
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
         <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
-          <span className="text-[#c76785] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">{data.tagline}</span>
+          <span className="text-[#c76785] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">
+            {data.tagline}
+          </span>
           <h2 className="font-serif text-[34px] md:text-[44px] font-medium text-[#0a192f] leading-tight mb-5">
             {data.headline}{" "}
             <span className="font-script text-[#dfae19] text-[38px] md:text-[48px] relative inline-block -my-4 pr-1">
               {data.scriptAccent}
-              <svg className="absolute bottom-[4px] left-0 w-full h-[6px]" viewBox="0 0 100 10" preserveAspectRatio="none">
-                <path d="M2 7 Q 50 12 98 3" stroke="#dfae19" strokeWidth="3" fill="none" strokeLinecap="round" />
+              <svg
+                className="absolute bottom-[4px] left-0 w-full h-[6px]"
+                viewBox="0 0 100 10"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 7 Q 50 12 98 3"
+                  stroke="#dfae19"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeLinecap="round"
+                />
               </svg>
             </span>
           </h2>
@@ -42,8 +58,12 @@ export default function PartnerRequirementsSection({ data }: { data: SectionCont
                 <item.icon className="w-6 h-6" style={{ color: item.color }} strokeWidth={1.5} />
               </div>
               <div className="w-full bg-gray-50 rounded-[20px] pt-11 pb-6 px-5 h-full border border-gray-100">
-                <h4 className="font-bold text-[#0a192f] text-[14.5px] mb-2 leading-snug">{item.title}</h4>
-                <p className="whitespace-pre-line text-gray-500 text-[12.5px] leading-relaxed">{item.desc}</p>
+                <h4 className="font-bold text-[#0a192f] text-[14.5px] mb-2 leading-snug">
+                  {item.title}
+                </h4>
+                <p className="whitespace-pre-line text-gray-500 text-[12.5px] leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             </div>
           ))}
@@ -57,7 +77,10 @@ export default function PartnerRequirementsSection({ data }: { data: SectionCont
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-3">
             {eligibilityPending.map((item, i) => (
-              <li key={i} className="flex items-center gap-2.5 text-[13.5px] text-gray-700 font-medium">
+              <li
+                key={i}
+                className="flex items-center gap-2.5 text-[13.5px] text-gray-700 font-medium"
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#dfae19] shrink-0"></span>
                 {item}
               </li>

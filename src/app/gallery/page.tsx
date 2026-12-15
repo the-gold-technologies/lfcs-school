@@ -19,7 +19,11 @@ export default async function GalleryPage() {
         "@type": "ImageGallery",
         name: "Little Flower school photo gallery",
         url: absoluteUrl("/gallery"),
-        image: photos.map((p) => ({ "@type": "ImageObject", contentUrl: p.src, caption: p.caption })),
+        image: photos.map((p) => ({
+          "@type": "ImageObject",
+          contentUrl: p.src,
+          caption: p.caption,
+        })),
       },
     ]),
   ]);

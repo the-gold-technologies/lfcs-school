@@ -33,7 +33,11 @@ export default async function AcademicsPage() {
       <AcademicJourneySection data={s.AcademicJourneySection} />
       <TeachingAndLearningSection data={s.TeachingAndLearningSection} />
       <FacultySection data={s.FacultySection} />
-      <AcademicResultsSection data={s.AcademicResultsSection} toppersX={toppers.classX} toppersXII={toppers.classXII} />
+      <AcademicResultsSection
+        data={s.AcademicResultsSection}
+        toppersX={toppers.classX}
+        toppersXII={toppers.classXII}
+      />
       <AcademicFacilitiesSection data={s.AcademicFacilitiesSection} />
       <AcademicsCTASection data={s.AcademicsCTASection} />
     </div>

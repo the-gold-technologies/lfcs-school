@@ -11,14 +11,15 @@ export default function SportsFitnessSection({ data }: { data: SectionContent })
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0        ">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          
           {/* Left - Image Grid */}
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-4">
               <div className="h-48 md:h-64 rounded-[20px] overflow-hidden shadow-sm">
-                <img loading="lazy" decoding="async" 
-                  src={sizedImage(data.image1, 600)} 
-                  alt="Swimming at Little Flower" 
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={sizedImage(data.image1, 600)}
+                  alt="Swimming at Little Flower"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -33,9 +34,11 @@ export default function SportsFitnessSection({ data }: { data: SectionContent })
                 <Dumbbell className="w-12 h-12 text-[#dfae19]" />
               </div>
               <div className="h-48 md:h-64 rounded-[20px] overflow-hidden shadow-sm">
-                <img loading="lazy" decoding="async" 
-                  src={sizedImage(data.image2, 600)} 
-                  alt="Outdoor sports at Little Flower" 
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={sizedImage(data.image2, 600)}
+                  alt="Outdoor sports at Little Flower"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -44,21 +47,40 @@ export default function SportsFitnessSection({ data }: { data: SectionContent })
 
           {/* Right - Content */}
           <div className="flex flex-col items-start max-w-xl">
-            <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.2em] uppercase mb-3 block">{data.tagline}</span>
+            <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.2em] uppercase mb-3 block">
+              {data.tagline}
+            </span>
             <h2 className="font-serif text-[34px] md:text-[44px] font-medium text-[#0a192f] leading-tight mb-6">
-              {data.headline} 
+              {data.headline}
               <span className="font-script text-[#dfae19] text-[38px] md:text-[48px] relative inline-block -my-4 px-3">
-                 {accentWord}
-                <svg className="absolute bottom-[4px] left-0 w-full h-[6px]" viewBox="0 0 100 10" preserveAspectRatio="none">
-                  <path d="M2 7 Q 50 12 98 3" stroke="#dfae19" strokeWidth="3" fill="none" strokeLinecap="round" />
+                {accentWord}
+                <svg
+                  className="absolute bottom-[4px] left-0 w-full h-[6px]"
+                  viewBox="0 0 100 10"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M2 7 Q 50 12 98 3"
+                    stroke="#dfae19"
+                    strokeWidth="3"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </span>
               {accentRest}
             </h2>
-            
-            <p className="whitespace-pre-line text-[15px] text-gray-600 leading-relaxed mb-6">{introPara}</p>
+
+            <p className="whitespace-pre-line text-[15px] text-gray-600 leading-relaxed mb-6">
+              {introPara}
+            </p>
             {morePara.map((p) => (
-              <p key={p.slice(0, 40)} className="whitespace-pre-line text-[15px] text-gray-600 leading-relaxed mb-8">{p}</p>
+              <p
+                key={p.slice(0, 40)}
+                className="whitespace-pre-line text-[15px] text-gray-600 leading-relaxed mb-8"
+              >
+                {p}
+              </p>
             ))}
 
             <div className="w-full bg-gray-50 rounded-[20px] p-6 md:p-7 border border-gray-100">
@@ -66,10 +88,13 @@ export default function SportsFitnessSection({ data }: { data: SectionContent })
                 <Medal className="w-5 h-5 text-[#dfae19]" />
                 {data.activitiesTitle}
               </h3>
-              
+
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4">
                 {activities.map((activity, idx) => (
-                  <li key={idx} className="flex items-center gap-2 text-[14px] text-gray-700 font-medium">
+                  <li
+                    key={idx}
+                    className="flex items-center gap-2 text-[14px] text-gray-700 font-medium"
+                  >
                     <Activity className="w-4 h-4 text-lf-burgundy" />
                     {activity}
                   </li>
@@ -81,7 +106,6 @@ export default function SportsFitnessSection({ data }: { data: SectionContent })
                 {data.clientNote}
               </div>
             </div>
-
           </div>
         </div>
       </div>

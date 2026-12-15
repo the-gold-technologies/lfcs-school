@@ -3,7 +3,13 @@ import { ChevronRight, School } from "lucide-react";
 import type { SectionContent } from "@/lib/content";
 import type { HeadingTag } from "@/lib/seo";
 
-export default function AdmissionsHeroSection({ data, headingTag: Heading }: { data: SectionContent; headingTag: HeadingTag }) {
+export default function AdmissionsHeroSection({
+  data,
+  headingTag: Heading,
+}: {
+  data: SectionContent;
+  headingTag: HeadingTag;
+}) {
   return (
     <section className="relative flex items-center bg-[#fefdfa] pt-32 md:pt-36 pb-16 md:pb-20 overflow-hidden">
       <div className="hidden md:block absolute top-[-10%] right-[-5%] w-[40%] h-[60%] bg-[#dfae19]/[0.07] blur-[120px] rounded-full pointer-events-none"></div>
@@ -11,7 +17,6 @@ export default function AdmissionsHeroSection({ data, headingTag: Heading }: { d
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
           {/* Text */}
           <div className="lg:col-span-6 flex flex-col items-start">
             <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">
@@ -22,8 +27,18 @@ export default function AdmissionsHeroSection({ data, headingTag: Heading }: { d
               {data.headline}{" "}
               <span className="font-script text-lf-burgundy text-[40px] sm:text-[48px] md:text-[58px] relative inline-block -my-2 pr-2">
                 {data.scriptAccent}
-                <svg className="absolute bottom-[4px] left-0 w-full h-[6px]" viewBox="0 0 100 10" preserveAspectRatio="none">
-                  <path d="M2 7 Q 50 12 98 3" stroke="#dfae19" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <svg
+                  className="absolute bottom-[4px] left-0 w-full h-[6px]"
+                  viewBox="0 0 100 10"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M2 7 Q 50 12 98 3"
+                    stroke="#dfae19"
+                    strokeWidth="3"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </span>
             </Heading>
@@ -58,12 +73,15 @@ export default function AdmissionsHeroSection({ data, headingTag: Heading }: { d
                 <School className="w-5 h-5 text-lf-burgundy" strokeWidth={1.75} />
               </div>
               <div>
-                <p className="whitespace-pre-line font-serif text-[22px] leading-none text-[#0a192f]">{data.statValue}</p>
-                <p className="whitespace-pre-line text-[11px] font-bold uppercase tracking-wider text-gray-400 mt-1">{data.statLabel}</p>
+                <p className="whitespace-pre-line font-serif text-[22px] leading-none text-[#0a192f]">
+                  {data.statValue}
+                </p>
+                <p className="whitespace-pre-line text-[11px] font-bold uppercase tracking-wider text-gray-400 mt-1">
+                  {data.statLabel}
+                </p>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>

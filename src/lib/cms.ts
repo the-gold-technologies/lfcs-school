@@ -13,6 +13,7 @@ export const CmsTag = {
   gallery: "gallery",
   results: "results",
   site: "site",
+  franchiseCities: "franchise-cities",
   page: (slug: string) => `page:${slug}`,
 };
 
@@ -37,7 +38,10 @@ export async function cmsGet<T>(path: string, tags: string[]): Promise<CmsJson<T
 
 // Records a form submission in the CMS inbox; the CMS also emails the enquiry to the school.
 // Sent as multipart so an optional CV file travels with it. Returns false when it wasn't saved.
-export async function cmsPostSubmission(fields: Record<string, string>, cv?: File): Promise<boolean> {
+export async function cmsPostSubmission(
+  fields: Record<string, string>,
+  cv?: File,
+): Promise<boolean> {
   const secret = process.env.CMS_SHARED_SECRET;
   if (!CMS_URL || !secret) {
     console.error("[cms] CMS_URL and CMS_SHARED_SECRET must be set to receive form submissions");

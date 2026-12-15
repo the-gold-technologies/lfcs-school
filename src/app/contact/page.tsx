@@ -26,7 +26,11 @@ export default async function ContactPage() {
       <ContactHeroSection data={s.ContactHeroSection} headingTag={headingTag} />
       <ContactFormSection
         data={s.ContactFormSection}
-        socials={{ facebook: site.facebookUrl, instagram: site.instagramUrl, youtube: site.youtubeUrl }}
+        socials={{
+          facebook: site.facebookUrl,
+          instagram: site.instagramUrl,
+          youtube: site.youtubeUrl,
+        }}
         campuses={campuses.map((c) => c.name)}
       />
       <ContactCampusesSection data={s.ContactCampusesSection} schools={campuses} />

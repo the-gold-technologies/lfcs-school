@@ -18,10 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const [{ sections: s }, schemas] = await Promise.all([
-    getPage("about"),
-    pageSchemas("about"),
-  ]);
+  const [{ sections: s }, schemas] = await Promise.all([getPage("about"), pageSchemas("about")]);
 
   const headingTag = await heroHeadingTag("about");
 

@@ -86,7 +86,10 @@ const schoolLevelLabels: Record<string, string> = {
   "to-be-discussed": "To be discussed",
 };
 
-export async function submitStartSchoolEnquiry(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function submitStartSchoolEnquiry(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   if (isSpam(formData)) return { status: "success" };
 
   const fullName = field(formData, "fullName", 100);
@@ -125,7 +128,10 @@ export async function submitStartSchoolEnquiry(_prev: FormState, formData: FormD
   return saved ? { status: "success" } : failed("enquiry");
 }
 
-export async function submitAdmissionEnquiry(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function submitAdmissionEnquiry(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   if (isSpam(formData)) return { status: "success" };
 
   const parentName = field(formData, "parentName", 100);
@@ -160,7 +166,10 @@ const careerAreaLabels: Record<string, string> = {
   other: "Other / Not sure",
 };
 
-export async function submitCareerProfile(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function submitCareerProfile(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   if (isSpam(formData)) return { status: "success" };
 
   const fullName = field(formData, "fullName", 100);

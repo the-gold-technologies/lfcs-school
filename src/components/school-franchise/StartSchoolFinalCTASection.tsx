@@ -15,8 +15,6 @@ export default function StartSchoolFinalCTASection({ data }: { data: SectionCont
                 {data.heading}
               </h2>
 
-              
-
               <EnquiryCTAButton className="bg-lf-burgundy text-white pl-6 pr-2 py-2 rounded-full font-bold text-[15px] hover:bg-lf-burgundy-hover transition-all flex items-center justify-center gap-4 shadow-md hover:shadow-lg inline-flex w-max">
                 <span>{data.buttonText}</span>
                 <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
@@ -26,15 +24,22 @@ export default function StartSchoolFinalCTASection({ data }: { data: SectionCont
 
               {data.contactEmail && (
                 <p className="whitespace-pre-line mt-5 text-[14px] text-gray-600">
-                  Or email us at <a href={`mailto:${data.contactEmail}`} className="font-semibold text-lf-burgundy hover:underline">{data.contactEmail}</a>
+                  Or email us at{" "}
+                  <a
+                    href={`mailto:${data.contactEmail}`}
+                    className="font-semibold text-lf-burgundy hover:underline"
+                  >
+                    {data.contactEmail}
+                  </a>
                 </p>
               )}
-
             </div>
 
             {/* Right Image */}
             <div className="hidden md:col-span-6 md:flex justify-end">
-              <img loading="lazy" decoding="async"
+              <img
+                loading="lazy"
+                decoding="async"
                 src={sizedImage(data.bgImage, 1000)}
                 alt="Build a school with Little Flower"
                 className="w-full absolute max-w-[95%] md:max-w-[60%] top-5 right-14 object-contain translate-x-4 lg:translate-x-12"

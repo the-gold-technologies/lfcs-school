@@ -11,32 +11,48 @@ const approachStyles = [
 ];
 
 export default function EducationalApproachSection({ data }: { data: SectionContent }) {
-  const approaches = (data.pillars as { title: string; desc: string; image: string }[]).map((p, i) => ({
-    ...approachStyles[i % approachStyles.length],
-    title: p.title,
-    desc: p.desc,
-    imgSrc: sizedImage(p.image, 600),
-  }));
+  const approaches = (data.pillars as { title: string; desc: string; image: string }[]).map(
+    (p, i) => ({
+      ...approachStyles[i % approachStyles.length],
+      title: p.title,
+      desc: p.desc,
+      imgSrc: sizedImage(p.image, 600),
+    }),
+  );
 
   return (
     <section className="py-20 relative overflow-hidden">
       {/* Decorative Full Background Image */}
-      <img loading="lazy" decoding="async" 
-        src="/decorative_left_top.webp" 
-        alt="" 
+      <img
+        loading="lazy"
+        decoding="async"
+        src="/decorative_left_top.webp"
+        alt=""
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-100"
       />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 relative z-10">
-        
         {/* Header */}
         <div className="text-center mb-10 md:mb-12">
-          <span className="text-[#66733a] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">{data.tagline}</span>
+          <span className="text-[#66733a] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">
+            {data.tagline}
+          </span>
           <h2 className="font-serif text-[36px] md:text-[44px] font-medium text-[#0a192f] leading-tight mb-4">
-            {data.headline} <span className="font-script text-[#dfae19] text-[44px] md:text-[52px] relative inline-block -my-4 pr-1">
+            {data.headline}{" "}
+            <span className="font-script text-[#dfae19] text-[44px] md:text-[52px] relative inline-block -my-4 pr-1">
               {data.scriptAccent}
-              <svg className="absolute bottom-[4px] left-0 w-full h-[6px]" viewBox="0 0 100 10" preserveAspectRatio="none">
-                <path d="M2 7 Q 50 12 98 3" stroke="#dfae19" strokeWidth="3" fill="none" strokeLinecap="round" />
+              <svg
+                className="absolute bottom-[4px] left-0 w-full h-[6px]"
+                viewBox="0 0 100 10"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 7 Q 50 12 98 3"
+                  stroke="#dfae19"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeLinecap="round"
+                />
               </svg>
             </span>
           </h2>
@@ -55,13 +71,19 @@ export default function EducationalApproachSection({ data }: { data: SectionCont
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-14 bg-[#fefdfa] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.08)] z-20">
                   <item.icon style={{ color: item.color }} className="w-6 h-6" strokeWidth={1.5} />
                 </div>
-                
+
                 {/* Image */}
                 <div className="relative z-10 w-full pt-[75%] rounded-[32px] overflow-hidden shadow-sm bg-white">
-                  <img loading="lazy" decoding="async" src={item.imgSrc} alt={item.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={item.imgSrc}
+                    alt={item.title}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
                 </div>
               </div>
-              
+
               {/* Text Content */}
               <div className="relative z-10 flex flex-col items-center mt-6">
                 <h3 className="font-bold text-[#3f5333] text-[17px] mb-2">{item.title}</h3>
@@ -72,7 +94,6 @@ export default function EducationalApproachSection({ data }: { data: SectionCont
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

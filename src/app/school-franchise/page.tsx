@@ -12,19 +12,11 @@ import StartSchoolFaqSection from "@/components/school-franchise/StartSchoolFaqS
 import StartSchoolFinalCTASection from "@/components/school-franchise/StartSchoolFinalCTASection";
 import JsonLd from "@/components/JsonLd";
 import { getPage } from "@/lib/content";
-import {
-  buildPageMetadata,
-  faqSchema,
-  heroHeadingTag,
-  pageSchemas,
-} from "@/lib/seo";
+import { buildPageMetadata, faqSchema, heroHeadingTag, pageSchemas } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { sections } = await getPage("school-franchise");
-  return buildPageMetadata(
-    "school-franchise",
-    sections.StartSchoolHeroSection?.image,
-  );
+  return buildPageMetadata("school-franchise", sections.StartSchoolHeroSection?.image);
 }
 
 export default async function StartSchoolPage() {
@@ -37,15 +29,10 @@ export default async function StartSchoolPage() {
   const headingTag = await heroHeadingTag("school-franchise");
 
   return (
-    <EnquiryModalProvider
-      form={<EnquiryFormSection data={s.EnquiryFormSection} />}
-    >
+    <EnquiryModalProvider form={<EnquiryFormSection data={s.EnquiryFormSection} />}>
       <div className="min-h-screen bg-white font-sans text-gray-800">
         <JsonLd data={schemas} />
-        <StartSchoolHeroSection
-          data={s.StartSchoolHeroSection}
-          headingTag={headingTag}
-        />
+        <StartSchoolHeroSection data={s.StartSchoolHeroSection} headingTag={headingTag} />
         <WhyPartnerSection data={s.WhyPartnerSection} />
         <SchoolModelSection data={s.SchoolModelSection} />
         <SupportProvidedSection data={s.SupportProvidedSection} />

@@ -20,15 +20,26 @@ export default function AdmissionOverviewSection({ data }: { data: SectionConten
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-
           <div className="lg:col-span-7">
-            <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.15em] uppercase mb-3 block">{data.tagline}</span>
+            <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.15em] uppercase mb-3 block">
+              {data.tagline}
+            </span>
             <h2 className="font-serif text-[34px] md:text-[44px] font-medium text-[#0a192f] leading-tight mb-6">
               {data.headline}{" "}
               <span className="font-script text-[#dfae19] text-[38px] md:text-[48px] relative inline-block -my-4 pr-1">
                 {accentWord}
-                <svg className="absolute bottom-[4px] left-0 w-full h-[6px]" viewBox="0 0 100 10" preserveAspectRatio="none">
-                  <path d="M2 7 Q 50 12 98 3" stroke="#dfae19" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <svg
+                  className="absolute bottom-[4px] left-0 w-full h-[6px]"
+                  viewBox="0 0 100 10"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M2 7 Q 50 12 98 3"
+                    stroke="#dfae19"
+                    strokeWidth="3"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </span>{" "}
               {accentRest}
@@ -36,7 +47,9 @@ export default function AdmissionOverviewSection({ data }: { data: SectionConten
 
             <div className="space-y-4 text-[15px] text-gray-600 leading-relaxed">
               {paragraphs(data.overview).map((p) => (
-                <p key={p.slice(0, 40)} className="whitespace-pre-line">{p}</p>
+                <p key={p.slice(0, 40)} className="whitespace-pre-line">
+                  {p}
+                </p>
               ))}
             </div>
             <a
@@ -56,15 +69,18 @@ export default function AdmissionOverviewSection({ data }: { data: SectionConten
                 key={title}
                 className={`p-4 sm:p-6 rounded-[24px] border border-gray-100 bg-[#fefdfa] shadow-[0_4px_20px_rgb(0,0,0,0.03)] ${i % 2 === 1 ? "sm:translate-y-6" : ""}`}
               >
-                <div className={`w-12 h-12 rounded-full ${bg} flex items-center justify-center mb-4`}>
+                <div
+                  className={`w-12 h-12 rounded-full ${bg} flex items-center justify-center mb-4`}
+                >
                   <Icon className={`w-5 h-5 ${color}`} strokeWidth={2} />
                 </div>
                 <h3 className="font-bold text-[#0a192f] text-[15px] mb-1.5">{title}</h3>
-                <p className="whitespace-pre-line text-gray-500 text-[13.5px] leading-relaxed">{text}</p>
+                <p className="whitespace-pre-line text-gray-500 text-[13.5px] leading-relaxed">
+                  {text}
+                </p>
               </div>
             ))}
           </div>
-
         </div>
       </div>
     </section>

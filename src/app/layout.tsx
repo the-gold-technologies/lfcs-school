@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display, Satisfy } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { getNavLinks, getSite } from "@/lib/content";
+import { getFranchiseCities, getNavLinks, getSite, withFranchiseCityMenu } from "@/lib/content";
 import { SITE_URL } from "@/lib/seo";
 
 const inter = Inter({
@@ -49,18 +49,31 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [site, navLinks] = await Promise.all([getSite(), getNavLinks()]);
+  const [site, cmsNavLinks, franchiseCities] = await Promise.all([
+    getSite(),
+    getNavLinks(),
+    getFranchiseCities(),
+  ]);
+  const navLinks = withFranchiseCityMenu(cmsNavLinks, franchiseCities);
   const { googleAnalyticsId: gaId, gtmId } = site;
 
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${satisfy.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${playfair.variable} ${satisfy.variable} antialiased`}
+    >
       <head>
         <RawHeadTags html={site.customHeaderScripts} />
       </head>
       <body className="font-sans min-h-screen flex flex-col bg-white text-gray-900">
         {gtmId && (
           <noscript>
-            <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
           </noscript>
         )}
         <SmoothScroll>
@@ -70,15 +83,18 @@ export default async function RootLayout({
             mobileLogo={site.socialLinks.footerLogo || "/logo1.webp"}
             brandTitle={site.socialLinks.brandTitle}
           />
-          <main className="flex-grow">
-            {children}
-          </main>
+          <main className="flex-grow">{children}</main>
           <Footer site={site} />
         </SmoothScroll>
-        {site.customFooterScripts && <div hidden dangerouslySetInnerHTML={{ __html: site.customFooterScripts }} />}
+        {site.customFooterScripts && (
+          <div hidden dangerouslySetInnerHTML={{ __html: site.customFooterScripts }} />
+        )}
         {gaId && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
             <Script id="ga4" strategy="afterInteractive">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
             </Script>

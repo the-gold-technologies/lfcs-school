@@ -6,12 +6,7 @@ import EnquiryModalProvider from "@/components/school-franchise/EnquiryModalProv
 import AdmissionEnquiryForm from "@/components/our-school/AdmissionEnquiryForm";
 import JsonLd from "@/components/JsonLd";
 import { getCampuses, getPage } from "@/lib/content";
-import {
-  absoluteUrl,
-  buildPageMetadata,
-  heroHeadingTag,
-  pageSchemas,
-} from "@/lib/seo";
+import { absoluteUrl, buildPageMetadata, heroHeadingTag, pageSchemas } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { sections } = await getPage("our-school");
@@ -62,10 +57,7 @@ export default async function OurSchoolPage() {
     >
       <div className="min-h-screen bg-white font-sans text-gray-800">
         <JsonLd data={schemas} />
-        <OurSchoolHeroSection
-          data={s.OurSchoolHeroSection}
-          headingTag={headingTag}
-        />
+        <OurSchoolHeroSection data={s.OurSchoolHeroSection} headingTag={headingTag} />
         <AllSchoolsListSection schools={campuses} />
         <OurSchoolCTASection data={s.OurSchoolCTASection} />
       </div>

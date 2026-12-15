@@ -51,6 +51,7 @@ const snapshot = {
   news: strip((await get("/news")).data),
   gallery: strip((await get("/gallery")).data),
   results: strip((await get("/results")).data),
+  franchiseCities: strip((await get("/franchise-cities")).data),
 };
 
 const file = new URL("../src/content/cms-snapshot.json", import.meta.url);

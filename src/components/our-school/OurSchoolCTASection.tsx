@@ -8,11 +8,7 @@ import { sizedImage } from "@/lib/image";
 const featureIcons: Record<string, LucideIcon> = { Leaf, Users, Star };
 const featureColors = ["text-[#41533b]", "text-[#8c2b45]", "text-[#dfaf27]"];
 
-export default function OurSchoolCTASection({
-  data,
-}: {
-  data: SectionContent;
-}) {
+export default function OurSchoolCTASection({ data }: { data: SectionContent }) {
   const features = data.features as {
     icon: string;
     title: string;
@@ -55,10 +51,7 @@ export default function OurSchoolCTASection({
                 <EnquiryCTAButton className="bg-lf-burgundy text-white pl-6 pr-2 py-2 rounded-full font-bold text-[14px] hover:bg-lf-burgundy-hover transition-all flex items-center justify-between gap-4 shadow-md hover:shadow-lg w-full sm:w-auto group cursor-pointer">
                   <span>{data.primaryButtonText}</span>
                   <span className="bg-white rounded-full w-8 h-8 flex items-center justify-center group-hover:bg-gray-100 transition-colors">
-                    <ArrowRight
-                      className="w-4 h-4 text-lf-burgundy"
-                      strokeWidth={2.5}
-                    />
+                    <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={2.5} />
                   </span>
                 </EnquiryCTAButton>
 
@@ -75,20 +68,12 @@ export default function OurSchoolCTASection({
                 {features.map((feature, i) => {
                   const Icon = featureIcons[feature.icon] ?? Star;
                   const edge =
-                    i === 0
-                      ? "sm:pr-6"
-                      : i === features.length - 1
-                        ? "sm:pl-6"
-                        : "sm:px-6";
+                    i === 0 ? "sm:pr-6" : i === features.length - 1 ? "sm:pl-6" : "sm:px-6";
                   return (
                     <div key={feature.title} className="contents">
-                      {i > 0 && (
-                        <div className="hidden sm:block w-[1px] h-10 bg-gray-200/80"></div>
-                      )}
+                      {i > 0 && <div className="hidden sm:block w-[1px] h-10 bg-gray-200/80"></div>}
                       <div className={`flex items-center gap-3 ${edge}`}>
-                        <div
-                          className={featureColors[i % featureColors.length]}
-                        >
+                        <div className={featureColors[i % featureColors.length]}>
                           <Icon className="w-5 h-5" strokeWidth={2.5} />
                         </div>
                         <span className="leading-tight text-[12px]">

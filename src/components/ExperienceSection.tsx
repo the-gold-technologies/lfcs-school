@@ -1,5 +1,13 @@
 "use client";
-import { Trophy, Lightbulb, Microscope, LayoutGrid, ShieldCheck, ArrowRight, Star } from "lucide-react";
+import {
+  Trophy,
+  Lightbulb,
+  Microscope,
+  LayoutGrid,
+  ShieldCheck,
+  ArrowRight,
+  Star,
+} from "lucide-react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { SectionContent } from "@/lib/content";
@@ -13,7 +21,7 @@ function AutoImageColumn({ images, delayMs }: { images: string[]; delayMs: numbe
 
   useEffect(() => {
     const t = setInterval(() => {
-      setActive(prev => (prev + 1) % images.length);
+      setActive((prev) => (prev + 1) % images.length);
     }, 3000 + delayMs);
     return () => clearInterval(t);
   }, [images.length, delayMs]);
@@ -21,7 +29,9 @@ function AutoImageColumn({ images, delayMs }: { images: string[]; delayMs: numbe
   return (
     <div className="w-full rounded-[20px] overflow-hidden h-full shrink-0 shadow-sm border border-gray-100 relative">
       {images.map((src, i) => (
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           key={src}
           src={sizedImage(src, 800)}
           alt="Student life at Little Flower schools"
@@ -38,7 +48,6 @@ function AutoImageColumn({ images, delayMs }: { images: string[]; delayMs: numbe
   );
 }
 
-
 export default function ExperienceSection({ data }: { data: SectionContent }) {
   // CMS photos are split into three consecutive groups, one per auto-cycling column
   const photos = (data.photos as { image: string }[]).map((p) => p.image);
@@ -50,12 +59,25 @@ export default function ExperienceSection({ data }: { data: SectionContent }) {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col xl:flex-row gap-10 xl:gap-16 items-center">
           <div className="xl:w-[35%] px-4 sm:px-6 lg:px-8 xl:px-0">
-            <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.15em] uppercase mb-4 block">{data.tagline}</span>
+            <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.15em] uppercase mb-4 block">
+              {data.tagline}
+            </span>
             <h2 className="font-serif text-[34px] md:text-[44px] font-medium text-[#0a192f] leading-tight mb-4 md:mb-5">
-              {data.headline} <span className="font-script text-[#dfae19] text-[48px] relative inline-block -my-4 pr-1">
+              {data.headline}{" "}
+              <span className="font-script text-[#dfae19] text-[48px] relative inline-block -my-4 pr-1">
                 {data.scriptAccent}
-                <svg className="absolute bottom-[4px] left-0 w-full h-[6px]" viewBox="0 0 100 10" preserveAspectRatio="none">
-                  <path d="M2 7 Q 50 12 98 3" stroke="#dfae19" strokeWidth="3" fill="none" strokeLinecap="round" />
+                <svg
+                  className="absolute bottom-[4px] left-0 w-full h-[6px]"
+                  viewBox="0 0 100 10"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M2 7 Q 50 12 98 3"
+                    stroke="#dfae19"
+                    strokeWidth="3"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </span>
             </h2>
@@ -69,17 +91,32 @@ export default function ExperienceSection({ data }: { data: SectionContent }) {
                 // The fifth highlight is hidden on phones to keep a single row
                 const last = i === 4;
                 return (
-                  <div key={label} className={`${last ? "hidden sm:flex" : "flex"} flex-col items-center gap-3 w-[70px]`}>
-                    <div className={`${last ? "w-[42px] h-[42px] md:w-[52px] md:h-[52px]" : "w-[52px] h-[52px]"} rounded-full border-[1.5px] border-[#0a192f]/10 flex items-center justify-center text-[#0a192f]`}>
-                      <Icon className={last ? "w-[20px] h-[20px] md:w-[24px] md:h-[24px]" : "w-[24px] h-[24px]"} strokeWidth={1.5} />
+                  <div
+                    key={label}
+                    className={`${last ? "hidden sm:flex" : "flex"} flex-col items-center gap-3 w-[70px]`}
+                  >
+                    <div
+                      className={`${last ? "w-[42px] h-[42px] md:w-[52px] md:h-[52px]" : "w-[52px] h-[52px]"} rounded-full border-[1.5px] border-[#0a192f]/10 flex items-center justify-center text-[#0a192f]`}
+                    >
+                      <Icon
+                        className={
+                          last ? "w-[20px] h-[20px] md:w-[24px] md:h-[24px]" : "w-[24px] h-[24px]"
+                        }
+                        strokeWidth={1.5}
+                      />
                     </div>
-                    <span className="text-[11px] font-bold text-[#0a192f] text-center leading-tight">{label}</span>
+                    <span className="text-[11px] font-bold text-[#0a192f] text-center leading-tight">
+                      {label}
+                    </span>
                   </div>
                 );
               })}
             </div>
 
-            <Link href={data.ctaLink} className="bg-lf-burgundy text-white pl-7 pr-2 py-2 rounded-[16px] font-bold text-[14px] hover:bg-lf-burgundy-hover transition-colors flex items-center gap-1 w-fit shadow-md group">
+            <Link
+              href={data.ctaLink}
+              className="bg-lf-burgundy text-white pl-7 pr-2 py-2 rounded-[16px] font-bold text-[14px] hover:bg-lf-burgundy-hover transition-colors flex items-center gap-1 w-fit shadow-md group"
+            >
               {data.ctaText}
               <div className="w-10 h-10  flex items-center justify-center">
                 <ArrowRight className="w-4 h-4 text-white" />
@@ -96,11 +133,20 @@ export default function ExperienceSection({ data }: { data: SectionContent }) {
             {/* 3-column layout for xl+ */}
             <div className="hidden xl:flex gap-4 h-[440px] relative">
               <div className="absolute -bottom-6 -left-6 z-20">
-                <Star className="w-14 h-14 text-[#c7a4ff] fill-[#c7a4ff]/30 rotate-[-15deg]" strokeWidth={1.5} />
+                <Star
+                  className="w-14 h-14 text-[#c7a4ff] fill-[#c7a4ff]/30 rotate-[-15deg]"
+                  strokeWidth={1.5}
+                />
               </div>
-              <div className="w-1/3 shrink-0 h-full"><AutoImageColumn images={columnImages[0]} delayMs={0} /></div>
-              <div className="w-1/3 shrink-0 h-full"><AutoImageColumn images={columnImages[1]} delayMs={1000} /></div>
-              <div className="w-1/3 shrink-0 h-full"><AutoImageColumn images={columnImages[2]} delayMs={2000} /></div>
+              <div className="w-1/3 shrink-0 h-full">
+                <AutoImageColumn images={columnImages[0]} delayMs={0} />
+              </div>
+              <div className="w-1/3 shrink-0 h-full">
+                <AutoImageColumn images={columnImages[1]} delayMs={1000} />
+              </div>
+              <div className="w-1/3 shrink-0 h-full">
+                <AutoImageColumn images={columnImages[2]} delayMs={2000} />
+              </div>
             </div>
           </div>
         </div>

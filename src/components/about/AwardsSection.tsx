@@ -54,15 +54,27 @@ export default function AwardsSection({ data }: { data: SectionContent }) {
   return (
     <section className="py-20 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 relative z-10">
-
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="text-[#842b46] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">{data.tagline}</span>
+          <span className="text-[#842b46] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">
+            {data.tagline}
+          </span>
           <h2 className="font-serif text-[36px] md:text-[48px] font-medium text-[#0a192f] leading-tight mb-6">
-            {data.headline} <span className="font-script text-[#dfae19] text-[44px] md:text-[56px] relative inline-block -my-4 pr-1">
+            {data.headline}{" "}
+            <span className="font-script text-[#dfae19] text-[44px] md:text-[56px] relative inline-block -my-4 pr-1">
               {data.scriptAccent}
-              <svg className="absolute bottom-[4px] left-0 w-full h-[6px]" viewBox="0 0 100 10" preserveAspectRatio="none">
-                <path d="M2 7 Q 50 12 98 3" stroke="#dfae19" strokeWidth="3" fill="none" strokeLinecap="round" />
+              <svg
+                className="absolute bottom-[4px] left-0 w-full h-[6px]"
+                viewBox="0 0 100 10"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 7 Q 50 12 98 3"
+                  stroke="#dfae19"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeLinecap="round"
+                />
               </svg>
             </span>
           </h2>
@@ -83,13 +95,16 @@ export default function AwardsSection({ data }: { data: SectionContent }) {
 
               {/* Text Content */}
               <div className="text-center px-3">
-                <h3 className="font-bold text-[17px] text-[#0a192f] mb-2 leading-snug">{award.title}</h3>
-                <p className="whitespace-pre-line text-gray-500 text-[13.5px] leading-relaxed">{award.desc}</p>
+                <h3 className="font-bold text-[17px] text-[#0a192f] mb-2 leading-snug">
+                  {award.title}
+                </h3>
+                <p className="whitespace-pre-line text-gray-500 text-[13.5px] leading-relaxed">
+                  {award.desc}
+                </p>
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

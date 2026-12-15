@@ -1,11 +1,5 @@
 import Image from "next/image";
-import {
-  ArrowRight,
-  BookOpen,
-  Briefcase,
-  CheckCircle2,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, BookOpen, Briefcase, CheckCircle2, type LucideIcon } from "lucide-react";
 import EnquiryCTAButton from "@/components/school-franchise/EnquiryCTAButton";
 import { paragraphs, type SectionContent } from "@/lib/content";
 
@@ -23,17 +17,10 @@ type Opportunity = {
 // The CMS stores each block's icon by name
 const opportunityIcons: Record<string, LucideIcon> = { BookOpen, Briefcase };
 
-export default function OpportunitiesSection({
-  data,
-}: {
-  data: SectionContent;
-}) {
+export default function OpportunitiesSection({ data }: { data: SectionContent }) {
   const opportunities = data.opportunities as Opportunity[];
   return (
-    <section
-      id="opportunities"
-      className="py-16 md:py-24 bg-white scroll-mt-24"
-    >
+    <section id="opportunities" className="py-16 md:py-24 bg-white scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-16 md:gap-24">
         {opportunities.map((item, index) => {
           const flip = index % 2 === 1;
@@ -44,9 +31,7 @@ export default function OpportunitiesSection({
               className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
             >
               {/* Image */}
-              <div
-                className={`lg:col-span-5 relative ${flip ? "lg:order-2" : ""}`}
-              >
+              <div className={`lg:col-span-5 relative ${flip ? "lg:order-2" : ""}`}>
                 <div className="relative aspect-[4/3] rounded-[32px] overflow-hidden shadow-xl">
                   <Image
                     src={item.img}
@@ -60,9 +45,7 @@ export default function OpportunitiesSection({
                   className={`absolute -bottom-5 ${flip ? "right-6" : "left-6"} bg-lf-burgundy text-white rounded-[18px] shadow-lg px-5 py-3 flex items-center gap-3`}
                 >
                   <Icon className="w-5 h-5 text-lf-gold" strokeWidth={2} />
-                  <span className="text-[13px] font-bold">
-                    {item.roles.length} role areas
-                  </span>
+                  <span className="text-[13px] font-bold">{item.roles.length} role areas</span>
                 </div>
               </div>
 
@@ -122,10 +105,7 @@ export default function OpportunitiesSection({
                 <EnquiryCTAButton className="inline-flex items-center gap-4 bg-lf-burgundy text-white pl-6 pr-2 py-2 rounded-full font-bold text-[14px] sm:text-[15px] hover:bg-lf-burgundy-hover transition-colors shadow-md">
                   {item.cta}
                   <span className="bg-white rounded-full p-1.5 flex items-center justify-center shrink-0">
-                    <ArrowRight
-                      className="w-4 h-4 text-lf-burgundy"
-                      strokeWidth={3}
-                    />
+                    <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
                   </span>
                 </EnquiryCTAButton>
               </div>

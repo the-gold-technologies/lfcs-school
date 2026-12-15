@@ -40,10 +40,7 @@ export default async function CareersPage() {
     >
       <div className="min-h-screen bg-white font-sans text-gray-800">
         <JsonLd data={schemas} />
-        <CareersHeroSection
-          data={s.CareersHeroSection}
-          headingTag={headingTag}
-        />
+        <CareersHeroSection data={s.CareersHeroSection} headingTag={headingTag} />
         <WhyWorkWithUsSection data={s.WhyWorkWithUsSection} />
         <WorkCultureSection data={s.WorkCultureSection} />
         <OpportunitiesSection data={s.OpportunitiesSection} />

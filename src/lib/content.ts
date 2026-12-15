@@ -95,7 +95,12 @@ export type Campus = {
 };
 
 export const getCampuses = cache(async (): Promise<Campus[]> => {
-  type Row = Campus & { website: string | null; instagram: string | null; facebook: string | null; youtube: string | null };
+  type Row = Campus & {
+    website: string | null;
+    instagram: string | null;
+    facebook: string | null;
+    youtube: string | null;
+  };
   const res = await cmsGet<Row[]>("/campuses", [CmsTag.campuses]);
   const rows = (res?.data ?? snapshot.campuses) as Row[];
   // Empty strings mean "no link" in the CMS; the cards only render links that exist
@@ -137,7 +142,11 @@ export type GalleryPhoto = { src: string; caption: string; category: string };
 
 export const getGallery = cache(async (): Promise<GalleryPhoto[]> => {
   const res = await cmsGet<GalleryPhoto[]>("/gallery", [CmsTag.gallery]);
-  return (res?.data ?? snapshot.gallery).map(({ src, caption, category }) => ({ src, caption, category }));
+  return (res?.data ?? snapshot.gallery).map(({ src, caption, category }) => ({
+    src,
+    caption,
+    category,
+  }));
 });
 
 export type Testimonial = { name: string; role: string; text: string; category: string };
@@ -146,7 +155,12 @@ export type Topper = { name: string; percent: string; image: string };
 
 // Board toppers grouped by class, in the order they are listed in the CMS
 export const getToppers = cache(async (): Promise<{ classX: Topper[]; classXII: Topper[] }> => {
-  type Row = { examType: string; studentName: string; percentageOrRank: string; studentPhoto: string | null };
+  type Row = {
+    examType: string;
+    studentName: string;
+    percentageOrRank: string;
+    studentPhoto: string | null;
+  };
   const res = await cmsGet<Row[]>("/results", [CmsTag.results]);
   const rows = (res?.data ?? snapshot.results) as Row[];
   const toTopper = (r: Row): Topper => ({
@@ -159,6 +173,75 @@ export const getToppers = cache(async (): Promise<{ classX: Topper[]; classXII: 
     classXII: rows.filter((r) => r.examType === "CBSE 12th").map(toTopper),
   };
 });
+
+// "School Franchise in <City>" landing pages (CMS → Franchise Cities). Copy may contain
+// **double asterisks** around bold keywords.
+export type FranchiseSection = { heading: string; body: string; bullets: string[]; after: string };
+
+export type FranchiseCity = {
+  slug: string;
+  city: string;
+  menuDescription: string;
+  title: string;
+  intro: string;
+  heroImage: string | null;
+  heroImageAlt: string | null;
+  sections: FranchiseSection[];
+  ctaHeading: string;
+  ctaText: string;
+  faqs: { q: string; a: string }[];
+  showInMenu: boolean;
+  order: number;
+  metaTitle: string | null;
+  metaDescription: string | null;
+  targetKeywords: string | null;
+  canonicalUrl: string | null;
+  noIndex: boolean;
+  ogImage: string | null;
+  schema: string | null;
+  updatedAt?: string;
+};
+
+export const franchiseCityPath = (slug: string) => `/school-franchise/${slug}`;
+
+// Published city pages only (the CMS filters out drafts), in menu order
+export const getFranchiseCities = cache(async (): Promise<FranchiseCity[]> => {
+  const res = await cmsGet<FranchiseCity[]>("/franchise-cities", [CmsTag.franchiseCities]);
+  const rows = (res?.data ?? snapshot.franchiseCities) as (FranchiseCity & {
+    isPublished?: boolean;
+  })[];
+  return rows
+    .filter((c) => c.isPublished !== false)
+    .map((c) => ({
+      ...c,
+      sections: Array.isArray(c.sections) ? c.sections : [],
+      faqs: Array.isArray(c.faqs) ? c.faqs : [],
+    }))
+    .sort((a, b) => a.order - b.order);
+});
+
+// The Start a School menu item lists the published cities marked "Show in menu" as its
+// dropdown, so admins manage them in one place (CMS → Franchise Cities)
+export function withFranchiseCityMenu(links: NavLink[], cities: FranchiseCity[]): NavLink[] {
+  const parent = links.find((l) => l.url === "/school-franchise" && l.type !== "Action Button");
+  if (!parent) return links;
+  const items: NavLink[] = cities
+    .filter((c) => c.showInMenu)
+    .map((c, i) => ({
+      id: `nav-franchise-${c.slug}`,
+      label: `School Franchise in ${c.city}`,
+      url: franchiseCityPath(c.slug),
+      type: "Dropdown Item",
+      parent: parent.id,
+      order: i + 1,
+      description: c.menuDescription || null,
+      image: null,
+    }));
+  return [...links.filter((l) => l.parent !== parent.id), ...items];
+}
+
+export const getFranchiseCity = async (slug: string) =>
+  (await getFranchiseCities()).find((c) => c.slug === slug);
 
 // Splits a CMS textarea into paragraphs (blank line between paragraphs)
 export function paragraphs(text: string | undefined | null): string[] {

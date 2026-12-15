@@ -13,16 +13,20 @@ export default function GalleryGrid({ photos: galleryImages }: { photos: Gallery
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const images = activeFilter === "All"
-    ? galleryImages
-    : galleryImages.filter((img) => img.category === activeFilter);
+  const images =
+    activeFilter === "All"
+      ? galleryImages
+      : galleryImages.filter((img) => img.category === activeFilter);
 
   const countFor = (filter: Filter) =>
-    filter === "All" ? galleryImages.length : galleryImages.filter((img) => img.category === filter).length;
+    filter === "All"
+      ? galleryImages.length
+      : galleryImages.filter((img) => img.category === filter).length;
 
   const count = images.length;
   // Moves the open photo by `delta`, wrapping around the filtered list
-  const step = (delta: number) => setOpenIndex((i) => (i === null ? i : (i + delta + count) % count));
+  const step = (delta: number) =>
+    setOpenIndex((i) => (i === null ? i : (i + delta + count) % count));
   const close = () => setOpenIndex(null);
   const showPrev = () => step(-1);
   const showNext = () => step(1);
@@ -31,7 +35,8 @@ export default function GalleryGrid({ photos: galleryImages }: { photos: Gallery
   // Keyboard controls and scroll lock while the viewer is open
   useEffect(() => {
     if (!isOpen) return;
-    const move = (delta: number) => setOpenIndex((i) => (i === null ? i : (i + delta + count) % count));
+    const move = (delta: number) =>
+      setOpenIndex((i) => (i === null ? i : (i + delta + count) % count));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenIndex(null);
       if (e.key === "ArrowLeft") move(-1);
@@ -52,7 +57,6 @@ export default function GalleryGrid({ photos: galleryImages }: { photos: Gallery
   return (
     <section className="pb-24 bg-white">
       <div className="max-w-screen-2xl mx-auto px-4 md:px-8 lg:px-12">
-
         {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-center gap-3 mb-12 max-w-6xl mx-auto">
           {filters.map((filter) => (
@@ -94,8 +98,12 @@ export default function GalleryGrid({ photos: galleryImages }: { photos: Gallery
                 className="block w-full h-auto transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a192f]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                <span className="text-[#dfae19] text-[10px] font-bold uppercase tracking-wider">{img.category}</span>
-                <span className="text-white text-[13px] font-semibold leading-snug">{img.caption}</span>
+                <span className="text-[#dfae19] text-[10px] font-bold uppercase tracking-wider">
+                  {img.category}
+                </span>
+                <span className="text-white text-[13px] font-semibold leading-snug">
+                  {img.caption}
+                </span>
               </div>
               <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#0a192f] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <Expand className="w-4 h-4" />
@@ -115,11 +123,18 @@ export default function GalleryGrid({ photos: galleryImages }: { photos: Gallery
           onClick={close}
           data-lenis-prevent
         >
-          <div className="flex items-center justify-between px-4 md:px-8 py-4 text-white" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="flex items-center justify-between px-4 md:px-8 py-4 text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
             <span className="text-[13px] text-white/70">
               {openIndex! + 1} / {images.length}
             </span>
-            <button onClick={close} className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Close">
+            <button
+              onClick={close}
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+              aria-label="Close"
+            >
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -134,14 +149,20 @@ export default function GalleryGrid({ photos: galleryImages }: { photos: Gallery
             {images.length > 1 && (
               <>
                 <button
-                  onClick={(e) => { e.stopPropagation(); showPrev(); }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showPrev();
+                  }}
                   className="absolute left-2 md:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
                   aria-label="Previous photo"
                 >
                   <ChevronLeft className="w-6 h-6" />
                 </button>
                 <button
-                  onClick={(e) => { e.stopPropagation(); showNext(); }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showNext();
+                  }}
                   className="absolute right-2 md:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
                   aria-label="Next photo"
                 >
@@ -152,8 +173,12 @@ export default function GalleryGrid({ photos: galleryImages }: { photos: Gallery
           </div>
 
           <div className="px-4 py-5 text-center" onClick={(e) => e.stopPropagation()}>
-            <span className="text-[#dfae19] text-[11px] font-bold uppercase tracking-wider">{current.category}</span>
-            <p className="whitespace-pre-line text-white text-[15px] font-medium mt-1">{current.caption}</p>
+            <span className="text-[#dfae19] text-[11px] font-bold uppercase tracking-wider">
+              {current.category}
+            </span>
+            <p className="whitespace-pre-line text-white text-[15px] font-medium mt-1">
+              {current.caption}
+            </p>
           </div>
         </div>
       )}

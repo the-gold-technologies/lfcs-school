@@ -12,13 +12,25 @@ export default function StartSchoolFaqSection({ data }: { data: SectionContent }
     <section id="faqs" className="py-16 bg-[#fdfcfc] scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
         <div className="text-left mb-12 md:mb-14">
-          <span className="text-[#842b46] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">{data.tagline}</span>
+          <span className="text-[#842b46] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">
+            {data.tagline}
+          </span>
           <h2 className="font-serif text-[34px] md:text-[44px] font-medium text-[#0a192f] leading-tight mb-4">
             {data.headline}{" "}
             <span className="font-script text-[#dfae19] text-[38px] md:text-[48px] relative inline-block -my-4 pr-1">
               {data.scriptAccent}
-              <svg className="absolute bottom-[4px] left-0 w-full h-[6px]" viewBox="0 0 100 10" preserveAspectRatio="none">
-                <path d="M2 7 Q 50 12 98 3" stroke="#dfae19" strokeWidth="3" fill="none" strokeLinecap="round" />
+              <svg
+                className="absolute bottom-[4px] left-0 w-full h-[6px]"
+                viewBox="0 0 100 10"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 7 Q 50 12 98 3"
+                  stroke="#dfae19"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeLinecap="round"
+                />
               </svg>
             </span>
           </h2>
@@ -50,9 +62,13 @@ export default function StartSchoolFaqSection({ data }: { data: SectionContent }
                 </button>
                 {isOpen && (
                   <div className="px-5 md:px-6 pb-5 -mt-1">
-                    <p className="whitespace-pre-line text-gray-600 text-[13.5px] leading-relaxed">{item.a}</p>
+                    <p className="whitespace-pre-line text-gray-600 text-[13.5px] leading-relaxed">
+                      {item.a}
+                    </p>
                     {item.note && (
-                      <p className="whitespace-pre-line mt-2 text-[12px] text-gray-400 italic">* Note: {item.note}</p>
+                      <p className="whitespace-pre-line mt-2 text-[12px] text-gray-400 italic">
+                        * Note: {item.note}
+                      </p>
                     )}
                   </div>
                 )}

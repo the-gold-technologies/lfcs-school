@@ -2,13 +2,18 @@
 
 import { useState } from "react";
 import { Quote, Star, Heart, Sparkles } from "lucide-react";
-import { splitAfterComma, type SectionContent, type Testimonial } from "@/lib/content";
+import {
+  splitAfterComma,
+  type SectionContent,
+  type Testimonial,
+} from "@/lib/content";
 
 export default function Testimonials({ data }: { data: SectionContent }) {
   const [activeTab, setActiveTab] = useState("PARENTS");
   const testimonials: Testimonial[] = data.testimonials ?? [];
 
-  const byCategory = (category: string) => testimonials.filter((t) => t.category === category);
+  const byCategory = (category: string) =>
+    testimonials.filter((t) => t.category === category);
   // On phones the heading breaks after the comma ("Loved by Parents, / Trusted for")
   const [headLead, headRest] = splitAfterComma(data.headline);
 
@@ -199,8 +204,14 @@ export default function Testimonials({ data }: { data: SectionContent }) {
                 className={`${style.bg} ${style.shape} ${style.offset} p-8 md:p-10 relative flex flex-col justify-between min-h-[350px] shadow-xl hover:-translate-y-2 transition-transform duration-300`}
               >
                 {/* Large Background Quote */}
-                <div className={`absolute top-6 left-6 ${style.quoteColor} pointer-events-none`}>
-                  <Quote className="w-16 h-16 rotate-180" fill="currentColor" strokeWidth={0} />
+                <div
+                  className={`absolute top-6 left-6 ${style.quoteColor} pointer-events-none`}
+                >
+                  <Quote
+                    className="w-16 h-16 rotate-180"
+                    fill="currentColor"
+                    strokeWidth={0}
+                  />
                 </div>
 
                 <p
@@ -211,10 +222,16 @@ export default function Testimonials({ data }: { data: SectionContent }) {
 
                 <div className="relative z-10 mt-auto flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                    <span className={`${style.text} font-bold text-lg`}>{t.name.charAt(0)}</span>
+                    <span className={`${style.text} font-bold text-lg`}>
+                      {t.name.charAt(0)}
+                    </span>
                   </div>
                   <div>
-                    <h4 className={`font-bold ${style.text} text-[15px] mb-0.5`}>{t.name}</h4>
+                    <h4
+                      className={`font-bold ${style.text} text-[15px] mb-0.5`}
+                    >
+                      {t.name}
+                    </h4>
                     <span
                       className={`${style.text} opacity-80 text-[12px] uppercase tracking-wider font-bold`}
                     >

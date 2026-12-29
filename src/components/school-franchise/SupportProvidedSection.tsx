@@ -21,7 +21,11 @@ const stageIcons = [
   [LayoutGrid, Settings, Award, RefreshCw],
 ];
 
-export default function SupportProvidedSection({ data }: { data: SectionContent }) {
+export default function SupportProvidedSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   type Stage = {
     label: string;
     color: string;
@@ -30,7 +34,10 @@ export default function SupportProvidedSection({ data }: { data: SectionContent 
   };
   const stages = (data.stages as Stage[]).map((stage, si) => ({
     ...stage,
-    items: stage.items.map((item, ii) => ({ ...item, icon: stageIcons[si]?.[ii] ?? CheckCircle2 })),
+    items: stage.items.map((item, ii) => ({
+      ...item,
+      icon: stageIcons[si]?.[ii] ?? CheckCircle2,
+    })),
   }));
   return (
     <section id="support" className="py-16 bg-[#ffffff] scroll-mt-24">
@@ -62,7 +69,10 @@ export default function SupportProvidedSection({ data }: { data: SectionContent 
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {stages.map((stage, si) => (
-            <div key={si} className="bg-gray-50 rounded-[24px] p-6 md:p-7 border border-gray-100">
+            <div
+              key={si}
+              className="bg-gray-50 rounded-[24px] p-6 md:p-7 border border-gray-100"
+            >
               <h3 className="font-bold text-lg text-[#0a192f] mb-6 flex items-center gap-3">
                 {stage.label}
               </h3>
@@ -99,7 +109,9 @@ export default function SupportProvidedSection({ data }: { data: SectionContent 
                 <span className="bg-white border border-gray-200 text-[#0a192f] font-bold text-[12px] uppercase tracking-wide px-5 py-2.5 rounded-full shadow-sm">
                   {label}
                 </span>
-                {i < all.length - 1 && <ArrowRight className="w-4 h-4 text-gray-400 shrink-0" />}
+                {i < all.length - 1 && (
+                  <ArrowRight className="w-4 h-4 text-gray-400 shrink-0" />
+                )}
               </div>
             ))}
         </div>

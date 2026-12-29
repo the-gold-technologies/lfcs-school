@@ -39,7 +39,10 @@ const enquiryTypeLabels: Record<string, string> = {
   general: "General Enquiry",
 };
 
-export async function submitContactForm(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function submitContactForm(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   if (isSpam(formData)) return { status: "success" };
 
   const fullName = field(formData, "fullName", 100);
@@ -194,7 +197,10 @@ export async function submitCareerProfile(
   if (file instanceof File && file.size > 0) {
     const name = file.name.toLowerCase();
     if (!CV_EXTENSIONS.some((ext) => name.endsWith(ext))) {
-      return { status: "error", message: "Please upload your CV as a PDF or Word document." };
+      return {
+        status: "error",
+        message: "Please upload your CV as a PDF or Word document.",
+      };
     }
     if (file.size > MAX_CV_BYTES) {
       return { status: "error", message: "Your CV must be 5 MB or smaller." };

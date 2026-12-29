@@ -5,9 +5,16 @@ import Link from "next/link";
 import type { Campus } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-export default function AllSchoolsListSection({ schools }: { schools: Campus[] }) {
+export default function AllSchoolsListSection({
+  schools,
+}: {
+  schools: Campus[];
+}) {
   return (
-    <section id="schools" className="pb-24 pt-8 bg-white relative overflow-hidden">
+    <section
+      id="schools"
+      className="pb-24 pt-8 bg-white relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Schools Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -38,7 +45,10 @@ export default function AllSchoolsListSection({ schools }: { schools: Campus[] }
                 </h3>
 
                 <div className="flex items-start gap-2 text-[13px] font-medium text-gray-500 mb-4 h-[40px]">
-                  <MapPin className="w-4 h-4 text-red-500/80 shrink-0 mt-0.5" strokeWidth={2.5} />
+                  <MapPin
+                    className="w-4 h-4 text-red-500/80 shrink-0 mt-0.5"
+                    strokeWidth={2.5}
+                  />
                   <span className="line-clamp-2" title={school.address}>
                     {school.address}
                   </span>

@@ -24,9 +24,12 @@ export default function AdmissionEnquiryForm({
   data: SectionContent;
   campuses: string[];
 }) {
-  const [state, formAction, pending] = useActionState<FormState, FormData>(submitContactForm, {
-    status: "idle",
-  });
+  const [state, formAction, pending] = useActionState<FormState, FormData>(
+    submitContactForm,
+    {
+      status: "idle",
+    },
+  );
 
   return (
     <div>
@@ -73,7 +76,10 @@ export default function AdmissionEnquiryForm({
       {state.status === "success" ? (
         <div className="flex flex-col items-center text-center py-10">
           <div className="w-16 h-16 rounded-full bg-[#edf1e8] flex items-center justify-center mb-6">
-            <CheckCircle2 className="w-8 h-8 text-[#66733a]" strokeWidth={1.5} />
+            <CheckCircle2
+              className="w-8 h-8 text-[#66733a]"
+              strokeWidth={1.5}
+            />
           </div>
           <h3 className="font-serif text-[26px] font-medium text-[#0a192f] mb-3">
             {data.successTitle}
@@ -139,7 +145,12 @@ export default function AdmissionEnquiryForm({
               <label className={labelClass} htmlFor="admission-grade">
                 Class Seeking Admission
               </label>
-              <select id="admission-grade" name="grade" defaultValue="" className={inputClass}>
+              <select
+                id="admission-grade"
+                name="grade"
+                defaultValue=""
+                className={inputClass}
+              >
                 <option value="">Select a class</option>
                 {grades.map((grade) => (
                   <option key={grade} value={grade}>
@@ -152,7 +163,12 @@ export default function AdmissionEnquiryForm({
               <label className={labelClass} htmlFor="admission-campus">
                 Preferred Campus
               </label>
-              <select id="admission-campus" name="campus" defaultValue="" className={inputClass}>
+              <select
+                id="admission-campus"
+                name="campus"
+                defaultValue=""
+                className={inputClass}
+              >
                 <option value="">Any / Not sure</option>
                 {campuses.map((name) => (
                   <option key={name} value={name}>
@@ -193,9 +209,15 @@ export default function AdmissionEnquiryForm({
             <span>{pending ? "Sending..." : data.submitText}</span>
             <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
               {pending ? (
-                <Loader2 className="w-4 h-4 text-lf-burgundy animate-spin" strokeWidth={3} />
+                <Loader2
+                  className="w-4 h-4 text-lf-burgundy animate-spin"
+                  strokeWidth={3}
+                />
               ) : (
-                <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
+                <ArrowRight
+                  className="w-4 h-4 text-lf-burgundy"
+                  strokeWidth={3}
+                />
               )}
             </span>
           </button>

@@ -33,7 +33,10 @@ export default async function ContactPage() {
         }}
         campuses={campuses.map((c) => c.name)}
       />
-      <ContactCampusesSection data={s.ContactCampusesSection} schools={campuses} />
+      <ContactCampusesSection
+        data={s.ContactCampusesSection}
+        schools={campuses}
+      />
     </div>
   );
 }

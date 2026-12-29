@@ -26,7 +26,10 @@ export default async function ExperiencePage() {
   return (
     <div className="min-h-screen bg-white">
       <JsonLd data={schemas} />
-      <ExperienceHeroSection data={s.ExperienceHeroSection} headingTag={headingTag} />
+      <ExperienceHeroSection
+        data={s.ExperienceHeroSection}
+        headingTag={headingTag}
+      />
       <LifeAtLFCSSection data={s.LifeAtLFCSSection} />
       <SportsFitnessSection data={s.SportsFitnessSection} />
       <ArtsCultureSection data={s.ArtsCultureSection} />

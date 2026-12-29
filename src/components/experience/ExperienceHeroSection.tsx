@@ -44,7 +44,9 @@ export default function ExperienceHeroSection({
               </span>
             </Heading>
 
-            <h2 className="text-xl md:text-2xl font-medium text-gray-800 mb-6">{data.subtitle}</h2>
+            <h2 className="text-xl md:text-2xl font-medium text-gray-800 mb-6">
+              {data.subtitle}
+            </h2>
             <a
               href={data.ctaLink}
               className="inline-flex items-center gap-2 bg-lf-burgundy text-white px-5 lg:px-8 py-2.5 lg:py-3.5 rounded-[16px] font-semibold hover:bg-lf-burgundy-hover transition-colors text-sm"

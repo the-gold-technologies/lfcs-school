@@ -1,21 +1,30 @@
-import { BookOpen, Briefcase, LayoutGrid, Award, Building2 } from "lucide-react";
+import {
+  BookOpen,
+  Briefcase,
+  LayoutGrid,
+  Award,
+  Building2,
+} from "lucide-react";
 import type { SectionContent } from "@/lib/content";
 
 // Icon for each model area, in CMS order (colours come from the CMS)
 const areaIcons = [BookOpen, Briefcase, LayoutGrid, Award, Building2];
 
 export default function SchoolModelSection({ data }: { data: SectionContent }) {
-  const areas = (data.areas as { title: string; desc: string; color: string; bg: string }[]).map(
-    (a, i) => ({
-      ...a,
-      icon: areaIcons[i % areaIcons.length],
-    }),
-  );
+  const areas = (
+    data.areas as { title: string; desc: string; color: string; bg: string }[]
+  ).map((a, i) => ({
+    ...a,
+    icon: areaIcons[i % areaIcons.length],
+  }));
   // The heading wraps halfway ("A Partnership / Built Around")
   const headWords = (data.headline as string).trim().split(/\s+/);
   const half = Math.ceil(headWords.length / 2);
   return (
-    <section id="model" className="py-16 bg-[#fdfdfc] relative overflow-hidden scroll-mt-24">
+    <section
+      id="model"
+      className="py-16 bg-[#fdfdfc] relative overflow-hidden scroll-mt-24"
+    >
       <img
         loading="lazy"
         decoding="async"
@@ -30,7 +39,8 @@ export default function SchoolModelSection({ data }: { data: SectionContent }) {
             {data.tagline}
           </span>
           <h2 className="font-serif text-[34px] md:text-[44px] font-medium text-[#0a192f] leading-tight mb-5">
-            {headWords.slice(0, half).join(" ")} <br /> {headWords.slice(half).join(" ")}{" "}
+            {headWords.slice(0, half).join(" ")} <br />{" "}
+            {headWords.slice(half).join(" ")}{" "}
             <span className="font-script text-[#dfae19] text-[38px] md:text-[50px] relative inline-block -my-4 pr-1">
               {data.scriptAccent}
               <svg
@@ -61,9 +71,15 @@ export default function SchoolModelSection({ data }: { data: SectionContent }) {
                   className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
                   style={{ backgroundColor: item.bg }}
                 >
-                  <item.icon className="w-6 h-6" style={{ color: item.color }} strokeWidth={1.5} />
+                  <item.icon
+                    className="w-6 h-6"
+                    style={{ color: item.color }}
+                    strokeWidth={1.5}
+                  />
                 </div>
-                <h4 className="font-bold text-[#0a192f] text-[15px] leading-snug">{item.title}</h4>
+                <h4 className="font-bold text-[#0a192f] text-[15px] leading-snug">
+                  {item.title}
+                </h4>
                 <p className="whitespace-pre-line text-gray-500 text-[13.5px] leading-relaxed">
                   {item.desc}
                 </p>

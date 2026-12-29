@@ -21,7 +21,8 @@ function CollageCard({
   const imgRef = useRef<HTMLImageElement>(null);
   const measure = () => {
     const img = imgRef.current;
-    if (img?.naturalWidth && img.naturalHeight) onRatio(img.naturalWidth / img.naturalHeight);
+    if (img?.naturalWidth && img.naturalHeight)
+      onRatio(img.naturalWidth / img.naturalHeight);
   };
   // Cached images can finish loading before hydration, when onLoad never fires
   useEffect(measure, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -119,7 +120,9 @@ export default function GallerySection({ data }: { data: SectionContent }) {
               item={item}
               ratio={ratios[item.image] ?? 4 / 3}
               onRatio={(r) =>
-                setRatios((prev) => (prev[item.image] === r ? prev : { ...prev, [item.image]: r }))
+                setRatios((prev) =>
+                  prev[item.image] === r ? prev : { ...prev, [item.image]: r },
+                )
               }
             />
           ))}

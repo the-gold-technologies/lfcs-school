@@ -1,19 +1,35 @@
-import { HeartHandshake, Users, Building2, Wallet, ShieldCheck, Info } from "lucide-react";
+import {
+  HeartHandshake,
+  Users,
+  Building2,
+  Wallet,
+  ShieldCheck,
+  Info,
+} from "lucide-react";
 import type { SectionContent } from "@/lib/content";
 
 // Icon for each partner-profile card, in CMS order (colours come from the CMS)
 const profileIcons = [HeartHandshake, Users, Building2, Wallet, ShieldCheck];
 
-export default function PartnerRequirementsSection({ data }: { data: SectionContent }) {
-  const profile = (data.profile as { title: string; desc: string; color: string }[]).map(
-    (p, i) => ({
-      ...p,
-      icon: profileIcons[i % profileIcons.length],
-    }),
+export default function PartnerRequirementsSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
+  const profile = (
+    data.profile as { title: string; desc: string; color: string }[]
+  ).map((p, i) => ({
+    ...p,
+    icon: profileIcons[i % profileIcons.length],
+  }));
+  const eligibilityPending = (data.criteria as { title: string }[]).map(
+    (c) => c.title,
   );
-  const eligibilityPending = (data.criteria as { title: string }[]).map((c) => c.title);
   return (
-    <section id="requirements" className="relative py-16 bg-[#fdfcfc] scroll-mt-24">
+    <section
+      id="requirements"
+      className="relative py-16 bg-[#fdfcfc] scroll-mt-24"
+    >
       <img
         loading="lazy"
         decoding="async"
@@ -53,9 +69,16 @@ export default function PartnerRequirementsSection({ data }: { data: SectionCont
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-14 pt-6 mb-16">
           {profile.map((item, i) => (
-            <div key={i} className="relative flex flex-col items-center text-center group">
+            <div
+              key={i}
+              className="relative flex flex-col items-center text-center group"
+            >
               <div className="relative w-14 h-14 -mb-7 z-20 rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-50 flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1">
-                <item.icon className="w-6 h-6" style={{ color: item.color }} strokeWidth={1.5} />
+                <item.icon
+                  className="w-6 h-6"
+                  style={{ color: item.color }}
+                  strokeWidth={1.5}
+                />
               </div>
               <div className="w-full bg-gray-50 rounded-[20px] pt-11 pb-6 px-5 h-full border border-gray-100">
                 <h4 className="font-bold text-[#0a192f] text-[14.5px] mb-2 leading-snug">
@@ -72,8 +95,13 @@ export default function PartnerRequirementsSection({ data }: { data: SectionCont
         {/* Eligibility - pending confirmation */}
         <div className="rounded-[24px] border-2 border-dashed border-[#dfae19]/40 bg-[#fcf9ed] p-6 md:p-8 max-w-7xl mx-auto">
           <div className="flex items-center gap-3 mb-5">
-            <Info className="w-5 h-5 text-[#b8860b] shrink-0" strokeWidth={1.5} />
-            <h3 className="font-bold text-[#0a192f] text-[16px]">{data.eligibilityTitle}</h3>
+            <Info
+              className="w-5 h-5 text-[#b8860b] shrink-0"
+              strokeWidth={1.5}
+            />
+            <h3 className="font-bold text-[#0a192f] text-[16px]">
+              {data.eligibilityTitle}
+            </h3>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-3">
             {eligibilityPending.map((item, i) => (

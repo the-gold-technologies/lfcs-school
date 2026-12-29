@@ -5,7 +5,11 @@ import { sizedImage } from "@/lib/image";
 // Icon for each facility card, in CMS order
 const facilityIcons = [Monitor, FlaskConical, Laptop, BookOpen];
 
-export default function AcademicFacilitiesSection({ data }: { data: SectionContent }) {
+export default function AcademicFacilitiesSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   const facilities = (
     data.facilities as { title: string; description: string; image: string }[]
   ).map((f, i) => ({
@@ -49,7 +53,10 @@ export default function AcademicFacilitiesSection({ data }: { data: SectionConte
           {facilities.map((facility, index) => {
             const Icon = facility.icon;
             return (
-              <div key={index} className="flex flex-col items-center group relative pt-6">
+              <div
+                key={index}
+                className="flex flex-col items-center group relative pt-6"
+              >
                 {/* Floating Icon overlapping top edge */}
                 <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-[0_4px_12px_rgb(0,0,0,0.08)] border border-gray-50 z-10 transition-transform duration-300 group-hover:-translate-y-1">
                   <Icon className="w-5 h-5 text-[#dfae19]" />

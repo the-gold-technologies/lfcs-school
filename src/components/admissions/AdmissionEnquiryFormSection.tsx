@@ -9,7 +9,10 @@ import {
   MessageCircle,
   School,
 } from "lucide-react";
-import { submitAdmissionEnquiry, type FormState } from "@/app/actions/enquiries";
+import {
+  submitAdmissionEnquiry,
+  type FormState,
+} from "@/app/actions/enquiries";
 import type { SectionContent } from "@/lib/content";
 
 const inputClass =
@@ -46,13 +49,18 @@ export default function AdmissionEnquiryFormSection({
   data: SectionContent;
   campuses: string[];
 }) {
-  const steps = (data.steps as { title: string; text: string }[]).map((step, i) => ({
-    ...step,
-    icon: stepIcons[i % stepIcons.length],
-  }));
-  const [state, formAction, pending] = useActionState<FormState, FormData>(submitAdmissionEnquiry, {
-    status: "idle",
-  });
+  const steps = (data.steps as { title: string; text: string }[]).map(
+    (step, i) => ({
+      ...step,
+      icon: stepIcons[i % stepIcons.length],
+    }),
+  );
+  const [state, formAction, pending] = useActionState<FormState, FormData>(
+    submitAdmissionEnquiry,
+    {
+      status: "idle",
+    },
+  );
 
   return (
     <section id="admission-enquiry" className="py-16 bg-white scroll-mt-24">
@@ -114,14 +122,18 @@ export default function AdmissionEnquiryFormSection({
             {state.status === "success" ? (
               <div className="flex flex-col items-center text-center py-16">
                 <div className="w-16 h-16 rounded-full bg-[#edf1e8] flex items-center justify-center mb-6">
-                  <CheckCircle2 className="w-8 h-8 text-[#66733a]" strokeWidth={1.5} />
+                  <CheckCircle2
+                    className="w-8 h-8 text-[#66733a]"
+                    strokeWidth={1.5}
+                  />
                 </div>
                 <h3 className="font-serif text-[26px] font-medium text-[#0a192f] mb-3">
                   Thank You
                 </h3>
                 <p className="text-gray-600 text-[14.5px] max-w-md leading-relaxed">
-                  Thank you for your interest in Little Flower Group of Schools. Your enquiry has
-                  been received, and our team will review the information provided.
+                  Thank you for your interest in Little Flower Group of Schools.
+                  Your enquiry has been received, and our team will review the
+                  information provided.
                 </p>
               </div>
             ) : (
@@ -140,7 +152,9 @@ export default function AdmissionEnquiryFormSection({
                   <h3 className="font-serif text-[24px] font-medium text-[#0a192f] mb-1">
                     Admission Enquiry Form
                   </h3>
-                  <p className="text-gray-500 text-[13.5px]">Fields marked * are required.</p>
+                  <p className="text-gray-500 text-[13.5px]">
+                    Fields marked * are required.
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -174,7 +188,12 @@ export default function AdmissionEnquiryFormSection({
                     <label className={labelClass} htmlFor="campus">
                       Preferred School / Campus
                     </label>
-                    <select id="campus" name="campus" defaultValue="" className={inputClass}>
+                    <select
+                      id="campus"
+                      name="campus"
+                      defaultValue=""
+                      className={inputClass}
+                    >
                       <option value="">Any / Not sure</option>
                       {campuses.map((name) => (
                         <option key={name} value={name}>
@@ -187,7 +206,13 @@ export default function AdmissionEnquiryFormSection({
                     <label className={labelClass} htmlFor="grade">
                       Class Seeking Admission For *
                     </label>
-                    <select id="grade" name="grade" required defaultValue="" className={inputClass}>
+                    <select
+                      id="grade"
+                      name="grade"
+                      required
+                      defaultValue=""
+                      className={inputClass}
+                    >
                       <option value="" disabled>
                         Select a class
                       </option>
@@ -247,12 +272,20 @@ export default function AdmissionEnquiryFormSection({
                   disabled={pending}
                   className="bg-lf-burgundy text-white pl-7 pr-2 py-2 rounded-full font-bold text-[15px] hover:bg-lf-burgundy-hover transition-all flex items-center justify-center gap-4 shadow-md hover:shadow-lg w-fit disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  <span>{pending ? "Sending..." : "Submit Admission Enquiry"}</span>
+                  <span>
+                    {pending ? "Sending..." : "Submit Admission Enquiry"}
+                  </span>
                   <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
                     {pending ? (
-                      <Loader2 className="w-4 h-4 text-lf-burgundy animate-spin" strokeWidth={3} />
+                      <Loader2
+                        className="w-4 h-4 text-lf-burgundy animate-spin"
+                        strokeWidth={3}
+                      />
                     ) : (
-                      <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
+                      <ArrowRight
+                        className="w-4 h-4 text-lf-burgundy"
+                        strokeWidth={3}
+                      />
                     )}
                   </span>
                 </button>

@@ -4,16 +4,28 @@ import { sizedImage } from "@/lib/image";
 
 // Icon and colours for each value card, in CMS order
 const valueStyles = [
-  { icon: ShieldCheck, color: "#dfae19", bgColor: "bg-[#fcf9ed]", tinyIcon: Heart },
+  {
+    icon: ShieldCheck,
+    color: "#dfae19",
+    bgColor: "bg-[#fcf9ed]",
+    tinyIcon: Heart,
+  },
   { icon: Heart, color: "#fb5857", bgColor: "bg-[#fdf4f4]", tinyIcon: Heart },
   { icon: Star, color: "#66733a", bgColor: "bg-[#f3f7ef]", tinyIcon: Star },
-  { icon: Lightbulb, color: "#3b82f6", bgColor: "bg-[#f0f6ff]", tinyIcon: Heart },
+  {
+    icon: Lightbulb,
+    color: "#3b82f6",
+    bgColor: "bg-[#f0f6ff]",
+    tinyIcon: Heart,
+  },
   { icon: Users, color: "#fb5857", bgColor: "bg-[#fdf4f4]", tinyIcon: Heart },
   { icon: Leaf, color: "#dfae19", bgColor: "bg-[#fcf9ed]", tinyIcon: Heart },
 ];
 
 export default function OurValuesSection({ data }: { data: SectionContent }) {
-  const values = (data.values as { title: string; desc: string; image: string }[]).map((v, i) => ({
+  const values = (
+    data.values as { title: string; desc: string; image: string }[]
+  ).map((v, i) => ({
     ...valueStyles[i % valueStyles.length],
     title: v.title,
     desc: v.desc,
@@ -99,7 +111,10 @@ export default function OurValuesSection({ data }: { data: SectionContent }) {
                   </div>
 
                   {/* Title & Tiny Icon */}
-                  <h3 className="font-bold text-[18px] mb-2" style={{ color: v.color }}>
+                  <h3
+                    className="font-bold text-[18px] mb-2"
+                    style={{ color: v.color }}
+                  >
                     {v.title}
                   </h3>
 

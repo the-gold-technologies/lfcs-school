@@ -1,4 +1,10 @@
-import { ArrowRight, BookOpen, HeartHandshake, Sparkles, School } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  HeartHandshake,
+  Sparkles,
+  School,
+} from "lucide-react";
 import { paragraphs, splitFirstWord, type SectionContent } from "@/lib/content";
 
 // Icon and colours for each pillar card, in CMS order
@@ -9,13 +15,19 @@ const pillarStyles = [
   { icon: School, bg: "bg-[#f8ede4]", color: "text-lf-orange" },
 ];
 
-export default function AdmissionOverviewSection({ data }: { data: SectionContent }) {
+export default function AdmissionOverviewSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   const [accentWord, accentRest] = splitFirstWord(data.scriptAccent);
-  const pillars = (data.pillars as { title: string; desc: string }[]).map((p, i) => ({
-    title: p.title,
-    text: p.desc,
-    ...pillarStyles[i % pillarStyles.length],
-  }));
+  const pillars = (data.pillars as { title: string; desc: string }[]).map(
+    (p, i) => ({
+      title: p.title,
+      text: p.desc,
+      ...pillarStyles[i % pillarStyles.length],
+    }),
+  );
   return (
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,7 +70,10 @@ export default function AdmissionOverviewSection({ data }: { data: SectionConten
             >
               {data.ctaText}
               <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
-                <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
+                <ArrowRight
+                  className="w-4 h-4 text-lf-burgundy"
+                  strokeWidth={3}
+                />
               </span>
             </a>
           </div>
@@ -74,7 +89,9 @@ export default function AdmissionOverviewSection({ data }: { data: SectionConten
                 >
                   <Icon className={`w-5 h-5 ${color}`} strokeWidth={2} />
                 </div>
-                <h3 className="font-bold text-[#0a192f] text-[15px] mb-1.5">{title}</h3>
+                <h3 className="font-bold text-[#0a192f] text-[15px] mb-1.5">
+                  {title}
+                </h3>
                 <p className="whitespace-pre-line text-gray-500 text-[13.5px] leading-relaxed">
                   {text}
                 </p>

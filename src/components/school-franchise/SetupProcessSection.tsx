@@ -1,6 +1,10 @@
 import type { SectionContent } from "@/lib/content";
 
-export default function SetupProcessSection({ data }: { data: SectionContent }) {
+export default function SetupProcessSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   const steps = data.steps as { n: string; title: string; desc: string }[];
   return (
     <section id="process" className="relative py-16 bg-[#fdfdfc] scroll-mt-24">

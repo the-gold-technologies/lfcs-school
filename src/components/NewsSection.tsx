@@ -3,7 +3,13 @@ import { ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
 import type { NewsItem, SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-export default function NewsSection({ data, news }: { data: SectionContent; news: NewsItem[] }) {
+export default function NewsSection({
+  data,
+  news,
+}: {
+  data: SectionContent;
+  news: NewsItem[];
+}) {
   if (!news.length) return null;
   const [lead, ...rest] = news;
   const side = rest.slice(0, 3);
@@ -35,7 +41,9 @@ export default function NewsSection({ data, news }: { data: SectionContent; news
                 </svg>
               </span>
             </h2>
-            <p className="whitespace-pre-line text-gray-500 text-[15px] mt-2">{data.subtitle}</p>
+            <p className="whitespace-pre-line text-gray-500 text-[15px] mt-2">
+              {data.subtitle}
+            </p>
           </div>
 
           <Link

@@ -34,12 +34,18 @@ function parseAttrs(source: string): Record<string, string | boolean> {
     // React can't render string event handlers (onload="..."), so skip them
     if (name.startsWith("on")) continue;
     const value = dq ?? sq ?? bare;
-    props[PROP_NAMES[name] ?? name] = BOOLEAN_ATTRS.has(name) ? true : (value ?? "");
+    props[PROP_NAMES[name] ?? name] = BOOLEAN_ATTRS.has(name)
+      ? true
+      : (value ?? "");
   }
   return props;
 }
 
-export default function RawHeadTags({ html }: { html: string | null | undefined }) {
+export default function RawHeadTags({
+  html,
+}: {
+  html: string | null | undefined;
+}) {
   if (!html) return null;
   const nodes: ReactNode[] = [];
   let i = 0;
@@ -56,7 +62,9 @@ export default function RawHeadTags({ html }: { html: string | null | undefined 
         }),
       );
     } else if (voidTag) {
-      nodes.push(createElement(voidTag.toLowerCase(), { ...parseAttrs(voidAttrs), key }));
+      nodes.push(
+        createElement(voidTag.toLowerCase(), { ...parseAttrs(voidAttrs), key }),
+      );
     }
   }
   return <>{nodes}</>;

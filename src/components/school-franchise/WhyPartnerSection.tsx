@@ -7,13 +7,22 @@ const reasonIcons = [Sparkles, BookOpen, Compass, Globe2, TrendingUp];
 
 export default function WhyPartnerSection({ data }: { data: SectionContent }) {
   const reasons = (
-    data.reasons as { title: string; desc: string; color: string; bg: string; image: string }[]
+    data.reasons as {
+      title: string;
+      desc: string;
+      color: string;
+      bg: string;
+      image: string;
+    }[]
   ).map((r, i) => ({
     ...r,
     icon: reasonIcons[i % reasonIcons.length],
   }));
   return (
-    <section id="why-partner" className="py-16 bg-[#fdfdfc] relative overflow-hidden scroll-mt-24">
+    <section
+      id="why-partner"
+      className="py-16 bg-[#fdfdfc] relative overflow-hidden scroll-mt-24"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
           <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.2em] uppercase mb-4 block">
@@ -57,7 +66,11 @@ export default function WhyPartnerSection({ data }: { data: SectionContent }) {
                 />
               </div>
               <div className="relative -mt-6 z-20 w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.14)] transition-transform duration-300 group-hover:-translate-y-1">
-                <item.icon className="w-5 h-5" style={{ color: item.color }} strokeWidth={1.5} />
+                <item.icon
+                  className="w-5 h-5"
+                  style={{ color: item.color }}
+                  strokeWidth={1.5}
+                />
               </div>
               <h4 className="font-bold text-[#0a192f] text-[14.5px] mt-4 mb-2 leading-snug">
                 {item.title}

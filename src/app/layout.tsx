@@ -2,7 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display, Satisfy } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { getFranchiseCities, getNavLinks, getSite, withFranchiseCityMenu } from "@/lib/content";
+import {
+  getFranchiseCities,
+  getNavLinks,
+  getSite,
+  withFranchiseCityMenu,
+} from "@/lib/content";
 import { SITE_URL } from "@/lib/seo";
 
 const inter = Inter({
@@ -29,7 +34,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: site.siteTitle,
     description: site.siteDescription,
     applicationName: site.siteTitle,
-    verification: site.searchConsoleId ? { google: site.searchConsoleId } : undefined,
+    verification: site.searchConsoleId
+      ? { google: site.searchConsoleId }
+      : undefined,
   };
 }
 
@@ -87,7 +94,10 @@ export default async function RootLayout({
           <Footer site={site} />
         </SmoothScroll>
         {site.customFooterScripts && (
-          <div hidden dangerouslySetInnerHTML={{ __html: site.customFooterScripts }} />
+          <div
+            hidden
+            dangerouslySetInnerHTML={{ __html: site.customFooterScripts }}
+          />
         )}
         {gaId && (
           <>

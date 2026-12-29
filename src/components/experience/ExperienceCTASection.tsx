@@ -3,7 +3,11 @@ import Link from "next/link";
 import type { SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-export default function ExperienceCTASection({ data }: { data: SectionContent }) {
+export default function ExperienceCTASection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   return (
     <section className="pb-32 bg-[#fcfdfe]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative lg:px-0">

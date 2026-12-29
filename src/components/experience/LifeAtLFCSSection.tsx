@@ -4,7 +4,9 @@ import { sizedImage } from "@/lib/image";
 
 export default function LifeAtLFCSSection({ data }: { data: SectionContent }) {
   const [headLead, headLast] = splitLastWord(data.headline);
-  const experiences = (data.experiences as { title: string }[]).map((e) => e.title);
+  const experiences = (data.experiences as { title: string }[]).map(
+    (e) => e.title,
+  );
   return (
     <section id="life-at-lfcs" className="py-16 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
@@ -49,7 +51,9 @@ export default function LifeAtLFCSSection({ data }: { data: SectionContent }) {
                 {experiences.map((exp, idx) => (
                   <div key={idx} className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-lf-burgundy shrink-0" />
-                    <span className="text-[14px] text-gray-700 font-medium">{exp}</span>
+                    <span className="text-[14px] text-gray-700 font-medium">
+                      {exp}
+                    </span>
                   </div>
                 ))}
               </div>

@@ -64,7 +64,10 @@ export default function Footer({ site }: { site: SiteConfig }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-16">
             {/* Logo & Description */}
             <div className="lg:col-span-2 pr-8">
-              <Link href="/" className="flex-shrink-0 flex items-center gap-4 mb-6">
+              <Link
+                href="/"
+                className="flex-shrink-0 flex items-center gap-4 mb-6"
+              >
                 <Image
                   src={s.footerLogo || site.logo}
                   alt="Little Flower Group of Schools logo"
@@ -109,7 +112,10 @@ export default function Footer({ site }: { site: SiteConfig }) {
                 <ul className="space-y-3.5 text-[13px] text-[#eef3ea]">
                   {col.links.map((link) => (
                     <li key={link.url + link.label}>
-                      <Link href={link.url} className="hover:text-white transition-colors">
+                      <Link
+                        href={link.url}
+                        className="hover:text-white transition-colors"
+                      >
                         {link.label}
                       </Link>
                     </li>
@@ -124,13 +130,19 @@ export default function Footer({ site }: { site: SiteConfig }) {
             <div className="flex flex-wrap justify-center md:justify-start gap-8">
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-lf-gold" strokeWidth={1.5} />
-                <a href={telHref(site.phone)} className="hover:text-white transition-colors">
+                <a
+                  href={telHref(site.phone)}
+                  className="hover:text-white transition-colors"
+                >
                   {site.phone}
                 </a>
                 {s.phone2 && (
                   <>
                     <span className="text-white/40">|</span>
-                    <a href={telHref(s.phone2)} className="hover:text-white transition-colors">
+                    <a
+                      href={telHref(s.phone2)}
+                      className="hover:text-white transition-colors"
+                    >
                       {s.phone2}
                     </a>
                   </>
@@ -138,7 +150,10 @@ export default function Footer({ site }: { site: SiteConfig }) {
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-lf-gold" strokeWidth={1.5} />
-                <a href={`mailto:${site.email}`} className="hover:text-white transition-colors">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="hover:text-white transition-colors"
+                >
                   {site.email}
                 </a>
               </div>

@@ -1,9 +1,23 @@
-import { MapPin, Building2, FlaskConical, Dumbbell, Armchair, Settings } from "lucide-react";
+import {
+  MapPin,
+  Building2,
+  FlaskConical,
+  Dumbbell,
+  Armchair,
+  Settings,
+} from "lucide-react";
 import type { SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
 // Icon for each investment area, in CMS order (colours come from the CMS)
-const considerationIcons = [MapPin, Building2, FlaskConical, Dumbbell, Armchair, Settings];
+const considerationIcons = [
+  MapPin,
+  Building2,
+  FlaskConical,
+  Dumbbell,
+  Armchair,
+  Settings,
+];
 
 export default function InvestmentSection({ data }: { data: SectionContent }) {
   const considerations = (
@@ -14,9 +28,15 @@ export default function InvestmentSection({ data }: { data: SectionContent }) {
       bg: string;
       image: string;
     }[]
-  ).map((c, i) => ({ ...c, icon: considerationIcons[i % considerationIcons.length] }));
+  ).map((c, i) => ({
+    ...c,
+    icon: considerationIcons[i % considerationIcons.length],
+  }));
   return (
-    <section id="investment" className="py-16 bg-[#fdfcfc] relative overflow-hidden scroll-mt-24">
+    <section
+      id="investment"
+      className="py-16 bg-[#fdfcfc] relative overflow-hidden scroll-mt-24"
+    >
       <img
         loading="lazy"
         decoding="async"
@@ -56,7 +76,10 @@ export default function InvestmentSection({ data }: { data: SectionContent }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
           {considerations.map((item, i) => (
-            <div key={i} className="flex flex-col items-center text-center group">
+            <div
+              key={i}
+              className="flex flex-col items-center text-center group"
+            >
               <div className="relative w-full aspect-[5/3] rounded-[24px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
                 <img
                   loading="lazy"
@@ -70,7 +93,11 @@ export default function InvestmentSection({ data }: { data: SectionContent }) {
                 className="relative -mt-7 z-20 w-14 h-14 rounded-full flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.12)] border-4 border-white transition-transform duration-300 group-hover:-translate-y-1"
                 style={{ backgroundColor: item.bg }}
               >
-                <item.icon className="w-6 h-6" style={{ color: item.color }} strokeWidth={1.5} />
+                <item.icon
+                  className="w-6 h-6"
+                  style={{ color: item.color }}
+                  strokeWidth={1.5}
+                />
               </div>
               <h4 className="font-bold text-[#0a192f] text-[16px] mt-4 mb-2 leading-snug">
                 {item.title}

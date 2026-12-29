@@ -3,7 +3,11 @@ import EnquiryCTAButton from "./EnquiryCTAButton";
 import type { SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-export default function StartSchoolFinalCTASection({ data }: { data: SectionContent }) {
+export default function StartSchoolFinalCTASection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   return (
     <section className="py-12 md:py-20 bg-[#fdfdfc]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative lg:px-0">
@@ -18,7 +22,10 @@ export default function StartSchoolFinalCTASection({ data }: { data: SectionCont
               <EnquiryCTAButton className="bg-lf-burgundy text-white pl-6 pr-2 py-2 rounded-full font-bold text-[15px] hover:bg-lf-burgundy-hover transition-all flex items-center justify-center gap-4 shadow-md hover:shadow-lg inline-flex w-max">
                 <span>{data.buttonText}</span>
                 <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
-                  <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
+                  <ArrowRight
+                    className="w-4 h-4 text-lf-burgundy"
+                    strokeWidth={3}
+                  />
                 </span>
               </EnquiryCTAButton>
 

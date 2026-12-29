@@ -72,7 +72,9 @@ export default function NewsListSection({
             <span className="text-[#dfae19] font-bold text-[12px] tracking-[0.15em] uppercase block">
               {data.marqueeTag}
             </span>
-            <span className="font-serif text-[#0a192f] text-lg">{data.marqueeCount}</span>
+            <span className="font-serif text-[#0a192f] text-lg">
+              {data.marqueeCount}
+            </span>
           </div>
           <div className="relative flex-1 overflow-hidden py-3 border-y border-gray-100">
             <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
@@ -154,7 +156,9 @@ export default function NewsListSection({
                     </div>
                   </div>
 
-                  <div className={`pt-3 md:py-2 md:self-center ${flip ? "md:order-1" : ""}`}>
+                  <div
+                    className={`pt-3 md:py-2 md:self-center ${flip ? "md:order-1" : ""}`}
+                  >
                     <span className="inline-block text-[11px] font-bold uppercase tracking-[0.15em] text-lf-olive bg-lf-olive/[0.08] px-3 py-1 rounded-full mb-3">
                       {item.source}
                     </span>

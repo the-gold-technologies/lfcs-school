@@ -297,7 +297,7 @@
         "metaTitle": "Little Flower Group of Schools | Rooted in Values. Rising with Excellence.",
         "metaDescription": "A network of premier CBSE schools across Uttar Pradesh committed to academic excellence, value-based character building, and holistic student growth.",
         "targetKeywords": "Little Flower schools, CBSE schools UP, best schools in Mau, Little Flower Group of Schools, LFCS",
-        "canonicalUrl": "https://lfgos.com/",
+        "canonicalUrl": "https://lfcsschools.com/",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -532,7 +532,7 @@
         "metaTitle": "About Us | Little Flower Group of Schools",
         "metaDescription": "Founded in 1993, Little Flower Group of Schools is a network of CBSE schools in Uttar Pradesh. Discover our story, values, leadership and achievements.",
         "targetKeywords": "about Little Flower, LFCS history, school leadership, CBSE curriculum UP, school values",
-        "canonicalUrl": "https://lfgos.com/about",
+        "canonicalUrl": "https://lfcsschools.com/about",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -775,7 +775,7 @@
         "metaTitle": "Academics | Little Flower Group of Schools",
         "metaDescription": "At LFCS, Academics forms the base of a student's journey. Discover our well-structured curriculum and developmental learning approach.",
         "targetKeywords": "LFCS academics, CBSE curriculum, board exam results, school stages, holistic learning",
-        "canonicalUrl": "https://lfgos.com/academics",
+        "canonicalUrl": "https://lfcsschools.com/academics",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -886,7 +886,7 @@
         "metaTitle": "Admissions | Little Flower Group of Schools",
         "metaDescription": "Admissions at Little Flower Group of Schools. Explore the learning stages we offer and submit an admission enquiry for your preferred campus.",
         "targetKeywords": "school admission UP, CBSE school admission Mau, LFCS registration, admission enquiry",
-        "canonicalUrl": "https://lfgos.com/admissions",
+        "canonicalUrl": "https://lfcsschools.com/admissions",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -1143,7 +1143,7 @@
         "metaTitle": "Student Life at LFCS | Little Flower Group of Schools",
         "metaDescription": "Life at LFCS is beyond textbooks and classrooms. Explore sports, creative activities, trips, and more opportunities for students.",
         "targetKeywords": "life at LFCS, school sports, extracurricular activities, creative arts, clubs",
-        "canonicalUrl": "https://lfgos.com/experience",
+        "canonicalUrl": "https://lfcsschools.com/experience",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -1203,7 +1203,7 @@
         "metaTitle": "Our Schools | Little Flower Group of Schools",
         "metaDescription": "Explore the 8 Little Flower schools across Mau, Ghosi, Ballia, Ghazipur and Azamgarh in Uttar Pradesh, with campus addresses, websites and admissions.",
         "targetKeywords": "LFCS campuses, Little Flower Mau, LFCS Sikatia, LFCS Ballia, LFCS Ghosi, LFCS Ghazipur",
-        "canonicalUrl": "https://lfgos.com/our-school",
+        "canonicalUrl": "https://lfcsschools.com/our-school",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -1593,7 +1593,7 @@
         "metaTitle": "Start a School | Associate Partnership | LFCS",
         "metaDescription": "Partner with Little Flower Group of Schools to establish and operate a high-performing associate school in your community.",
         "targetKeywords": "school franchise India, start a CBSE school, educational partnership, LFCS associate affiliate",
-        "canonicalUrl": "https://lfgos.com/school-franchise",
+        "canonicalUrl": "https://lfcsschools.com/school-franchise",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -1741,7 +1741,7 @@
         "metaTitle": "Careers | Little Flower Group of Schools",
         "metaDescription": "Build your career with Little Flower Group of Schools. Explore teaching and administrative opportunities and submit your profile.",
         "targetKeywords": "teaching jobs UP, school teacher vacancies, LFCS careers, education jobs, faculty recruitment",
-        "canonicalUrl": "https://lfgos.com/careers",
+        "canonicalUrl": "https://lfcsschools.com/careers",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -1776,7 +1776,7 @@
         "metaTitle": "Contact Us | Little Flower Group of Schools",
         "metaDescription": "Contact Little Flower Group of Schools in Lucknow, Uttar Pradesh for admissions, academics, careers, school partnerships or general enquiries.",
         "targetKeywords": "contact LFCS, school helpline phone, admission inquiry email, campus addresses, office hours",
-        "canonicalUrl": "https://lfgos.com/contact",
+        "canonicalUrl": "https://lfcsschools.com/contact",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -1822,7 +1822,7 @@
         "metaTitle": "News & Events | Little Flower Group of Schools",
         "metaDescription": "Latest news, announcements, events and press coverage from Little Flower Group of Schools, including the LFCS School Associate Program launch.",
         "targetKeywords": "school news, annual day, LFCS announcements, school events, press release",
-        "canonicalUrl": "https://lfgos.com/news-&-events",
+        "canonicalUrl": "https://lfcsschools.com/news-&-events",
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -1841,7 +1841,26 @@
         "metaTitle": "Photo Gallery | Little Flower Group of Schools",
         "metaDescription": "Photos from Little Flower campuses: classrooms, science labs, early years, sports, arts and culture, and school events.",
         "targetKeywords": "school photos, campus pictures, science exhibition, sports day gallery, Little Flower pictures",
-        "canonicalUrl": "https://lfgos.com/gallery",
+        "canonicalUrl": "https://lfcsschools.com/gallery",
+        "noIndex": false,
+        "schema": null,
+        "headingOptions": "h1"
+      }
+    },
+    "blog": {
+      "sections": {
+        "BlogHeroSection": {
+          "tagline": "Blog",
+          "headline": "Guides & Insights from",
+          "scriptAccent": "Little Flower",
+          "description": "Practical guides on starting and running a school in India, with ideas and updates from the Little Flower Group of Schools team."
+        }
+      },
+      "seo": {
+        "metaTitle": "Blog | Little Flower Group of Schools",
+        "metaDescription": "Guides and insights from Little Flower Group of Schools on starting a school in India, school franchise, CBSE affiliation and running a successful school.",
+        "targetKeywords": "how to start a school in India, school franchise, CBSE affiliation, school setup guide, LFCS blog",
+        "canonicalUrl": null,
         "noIndex": false,
         "schema": null,
         "headingOptions": "h1"
@@ -1899,6 +1918,10 @@
             {
               "url": "/news-&-events",
               "label": "News & Events"
+            },
+            {
+              "url": "/blog",
+              "label": "Blog"
             },
             {
               "url": "/school-franchise",
@@ -1984,7 +2007,7 @@
       ],
       "operatingHours": "Mon - Sat: 8:00 AM - 5:00 PM"
     },
-    "robotsTxt": "User-agent: *\nAllow: /\n\nSitemap: https://lfgos.com/sitemap.xml",
+    "robotsTxt": "User-agent: *\nAllow: /\n\nSitemap: https://lfcsschools.com/sitemap.xml",
     "sitemapEnabled": true,
     "schema": null,
     "headingOptions": "h1"
@@ -2243,11 +2266,7 @@
       "phone": null,
       "email": null,
       "principalName": null,
-      "facilities": [
-        "Library",
-        "Science Practical Labs",
-        "Yoga Center"
-      ],
+      "facilities": ["Library", "Science Practical Labs", "Yoga Center"],
       "isFeatured": true,
       "order": 3
     },
@@ -2264,11 +2283,7 @@
       "phone": null,
       "email": null,
       "principalName": null,
-      "facilities": [
-        "Computer Lab",
-        "Science Labs",
-        "Spacious Classrooms"
-      ],
+      "facilities": ["Computer Lab", "Science Labs", "Spacious Classrooms"],
       "isFeatured": true,
       "order": 4
     },
@@ -2285,11 +2300,7 @@
       "phone": null,
       "email": null,
       "principalName": null,
-      "facilities": [
-        "Smart Classrooms",
-        "Science Labs",
-        "Library"
-      ],
+      "facilities": ["Smart Classrooms", "Science Labs", "Library"],
       "isFeatured": true,
       "order": 5
     },
@@ -2883,7 +2894,7 @@
       "metaTitle": null,
       "metaDescription": "Open a school franchise in Azamgarh with Little Flower Children School. LKG, Kindergarten, CBSE and K12 franchise options with clear costs and step-by-step support.",
       "targetKeywords": "school franchise in Azamgarh, Kindergarten school franchise in Azamgarh, CBSE school franchise in Azamgarh, english medium school franchise in Azamgarh, top school franchises in Azamgarh, best school franchise in Azamgarh, K12 School Franchise in Azamgarh",
-      "canonicalUrl": "https://lfgos.com/school-franchise/azamgarh",
+      "canonicalUrl": "https://lfcsschools.com/school-franchise/azamgarh",
       "noIndex": false,
       "ogImage": null,
       "schema": null
@@ -2964,7 +2975,7 @@
       "metaTitle": null,
       "metaDescription": "Get a school franchise in Ballia with Little Flower Children School. LKG, Kindergarten, CBSE, English medium and K12 franchise options backed by real campuses and results.",
       "targetKeywords": "school franchise in Ballia, CBSE Board Franchise in Ballia, English Medium School Franchise in Ballia, top 10 school franchises in Ballia, best school franchises in Ballia, best CBSE K12 school franchise in Ballia",
-      "canonicalUrl": "https://lfgos.com/school-franchise/ballia",
+      "canonicalUrl": "https://lfcsschools.com/school-franchise/ballia",
       "noIndex": false,
       "ogImage": null,
       "schema": null
@@ -3033,7 +3044,7 @@
       "metaTitle": null,
       "metaDescription": "Start a school franchise in Varanasi with Little Flower Group of Schools. Begin with LKG and Kindergarten, grow to a CBSE K12 school with support at every step.",
       "targetKeywords": "school franchise in Varanasi, Kindergarten school franchise in Varanasi, best school franchise in Varanasi, K12 school franchise in Varanasi",
-      "canonicalUrl": "https://lfgos.com/school-franchise/varanasi",
+      "canonicalUrl": "https://lfcsschools.com/school-franchise/varanasi",
       "noIndex": false,
       "ogImage": null,
       "schema": null
@@ -3112,7 +3123,7 @@
       "metaTitle": null,
       "metaDescription": "Open a reliable school franchise in Gorakhpur with Little Flower Group of Schools, running CBSE schools in eastern Uttar Pradesh for over 30 years.",
       "targetKeywords": "school franchise in Gorakhpur, CBSE board franchise in Gorakhpur, LKG School Franchise in Gorakhpur, Kindergarten school franchise in Gorakhpur, english medium school franchise in Gorakhpur, best school franchise in Gorakhpur",
-      "canonicalUrl": "https://lfgos.com/school-franchise/gorakhpur",
+      "canonicalUrl": "https://lfcsschools.com/school-franchise/gorakhpur",
       "noIndex": false,
       "ogImage": null,
       "schema": null
@@ -3193,10 +3204,11 @@
       "metaTitle": null,
       "metaDescription": "Start a school franchise in Jaunpur with Little Flower Group of Schools. CBSE, English medium, LKG and K12 options with clear costs explained before you sign.",
       "targetKeywords": "school franchise in Jaunpur, best CBSE school franchise in Jaunpur, english medium school franchise in Jaunpur, LKG school franchise in Jaunpur, Kindergarten school franchise in Jaunpur, K12 School Franchise in Jaunpur",
-      "canonicalUrl": "https://lfgos.com/school-franchise/jaunpur",
+      "canonicalUrl": "https://lfcsschools.com/school-franchise/jaunpur",
       "noIndex": false,
       "ogImage": null,
       "schema": null
     }
-  ]
+  ],
+  "blogPosts": []
 }

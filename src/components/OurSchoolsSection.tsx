@@ -1,5 +1,11 @@
 "use client";
-import { MapPin, ArrowRight, ChevronLeft, ChevronRight, Globe } from "lucide-react";
+import {
+  MapPin,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Globe,
+} from "lucide-react";
 import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -70,7 +76,9 @@ export default function OurSchoolsSection({
                 </svg>
               </span>
             </h2>
-            <p className="whitespace-pre-line text-gray-500 text-[15px] mt-2">{data.subtitle}</p>
+            <p className="whitespace-pre-line text-gray-500 text-[15px] mt-2">
+              {data.subtitle}
+            </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
@@ -128,7 +136,10 @@ export default function OurSchoolsSection({
                     {school.name}
                   </h3>
                   <div className="flex items-start gap-2 text-[12.5px] font-medium text-gray-500 mb-3 h-[36px]">
-                    <MapPin className="w-4 h-4 text-red-500/80 shrink-0 mt-0.5" strokeWidth={2} />
+                    <MapPin
+                      className="w-4 h-4 text-red-500/80 shrink-0 mt-0.5"
+                      strokeWidth={2}
+                    />
                     <span className="line-clamp-2" title={school.address}>
                       {school.address}
                     </span>

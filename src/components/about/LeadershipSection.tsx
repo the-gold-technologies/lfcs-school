@@ -3,7 +3,13 @@ import { FaLinkedin } from "react-icons/fa";
 import { paragraphs, type SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-type Leader = { name: string; role: string; quote: string; bio: string; image: string };
+type Leader = {
+  name: string;
+  role: string;
+  quote: string;
+  bio: string;
+  image: string;
+};
 
 // "Mr. Anand Kumar" -> "Anand Kumar" for the "A Note of Support from" label
 const withoutTitle = (name: string) => name.replace(/^(Mr|Ms|Mrs|Dr)\.\s*/, "");
@@ -259,7 +265,8 @@ export default function LeadershipSection({ data }: { data: SectionContent }) {
                 Our Partners
               </span>
               <h2 className="font-serif text-[32px] md:text-[36px] font-medium text-[#0a192f] leading-tight">
-                {partner.role} <span className="text-[#dfae19]">Management Profile</span>
+                {partner.role}{" "}
+                <span className="text-[#dfae19]">Management Profile</span>
               </h2>
             </div>
 

@@ -25,7 +25,10 @@ export default function AboutCTASection({ data }: { data: SectionContent }) {
               >
                 <span>{data.buttonText}</span>
                 <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
-                  <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
+                  <ArrowRight
+                    className="w-4 h-4 text-lf-burgundy"
+                    strokeWidth={3}
+                  />
                 </span>
               </Link>
             </div>

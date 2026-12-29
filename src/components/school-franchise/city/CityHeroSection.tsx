@@ -69,7 +69,10 @@ export default function CityHeroSection({
 
             <div className="space-y-4 mb-8">
               {paragraphs(city.intro).map((p, i) => (
-                <p key={i} className="text-[15px] text-gray-600 leading-relaxed">
+                <p
+                  key={i}
+                  className="text-[15px] text-gray-600 leading-relaxed"
+                >
                   <RichText text={p} />
                 </p>
               ))}
@@ -85,7 +88,10 @@ export default function CityHeroSection({
             <div className="relative w-full max-w-[380px] sm:max-w-[440px] md:max-w-[520px] mx-auto lg:mx-0 overflow-hidden">
               <Image
                 src={image}
-                alt={city.heroImageAlt || `Start a Little Flower school in ${city.city}`}
+                alt={
+                  city.heroImageAlt ||
+                  `Start a Little Flower school in ${city.city}`
+                }
                 width={1115}
                 height={1024}
                 className="w-full h-auto object-contain"

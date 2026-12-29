@@ -3,7 +3,9 @@ import type { SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
 export default function ArtsCultureSection({ data }: { data: SectionContent }) {
-  const activities = (data.activities as { title: string }[]).map((a) => a.title);
+  const activities = (data.activities as { title: string }[]).map(
+    (a) => a.title,
+  );
   return (
     <section className="py-16 bg-[#fcfdfe]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -38,7 +40,9 @@ export default function ArtsCultureSection({ data }: { data: SectionContent }) {
             </p>
 
             <div className="w-full bg-white rounded-[20px] p-6 md:p-7 shadow-sm border border-gray-100">
-              <h3 className="font-bold text-[#0a192f] mb-5 text-[18px]">{data.activitiesTitle}</h3>
+              <h3 className="font-bold text-[#0a192f] mb-5 text-[18px]">
+                {data.activitiesTitle}
+              </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {activities.map((activity, idx) => (
@@ -52,7 +56,9 @@ export default function ArtsCultureSection({ data }: { data: SectionContent }) {
                         <Tent className="w-4 h-4 text-[#c76785]" />
                       )}
                     </div>
-                    <span className="text-[14px] text-gray-700 font-medium">{activity}</span>
+                    <span className="text-[14px] text-gray-700 font-medium">
+                      {activity}
+                    </span>
                   </div>
                 ))}
               </div>

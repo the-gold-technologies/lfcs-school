@@ -46,8 +46,15 @@ function seoFor(city: FranchiseCity, siteTitle: string, defaultImage?: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await getFranchiseCity((await params).city);
   if (!city) return {};
-  const [{ sections }, site] = await Promise.all([getPage("school-franchise"), getSite()]);
-  const seo = seoFor(city, site.siteTitle, sections.StartSchoolHeroSection?.image);
+  const [{ sections }, site] = await Promise.all([
+    getPage("school-franchise"),
+    getSite(),
+  ]);
+  const seo = seoFor(
+    city,
+    site.siteTitle,
+    sections.StartSchoolHeroSection?.image,
+  );
   return {
     title: { absolute: seo.title },
     description: seo.description,
@@ -105,7 +112,12 @@ export default async function FranchiseCityPage({ params }: Props) {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL + "/",
+        },
         {
           "@type": "ListItem",
           position: 2,
@@ -120,12 +132,16 @@ export default async function FranchiseCityPage({ params }: Props) {
         },
       ],
     },
-    ...(city.faqs.length ? [faqSchema(city.faqs.map((f) => ({ q: f.q, a: plainText(f.a) })))] : []),
+    ...(city.faqs.length
+      ? [faqSchema(city.faqs.map((f) => ({ q: f.q, a: plainText(f.a) })))]
+      : []),
     ...parseCmsSchema(city.schema),
   ];
 
   return (
-    <EnquiryModalProvider form={<EnquiryFormSection data={s.EnquiryFormSection} />}>
+    <EnquiryModalProvider
+      form={<EnquiryFormSection data={s.EnquiryFormSection} />}
+    >
       <div className="min-h-screen bg-white font-sans text-gray-800">
         <JsonLd data={schemas} />
         <CityHeroSection
@@ -133,7 +149,9 @@ export default async function FranchiseCityPage({ params }: Props) {
           image={city.heroImage || hero.image}
           buttonText={hero.buttonText}
         />
-        {city.sections.length > 0 && <CityContentSection sections={city.sections} />}
+        {city.sections.length > 0 && (
+          <CityContentSection sections={city.sections} />
+        )}
         {(city.ctaHeading || city.ctaText) && (
           <CityCTASection
             heading={city.ctaHeading}
@@ -154,7 +172,9 @@ export default async function FranchiseCityPage({ params }: Props) {
             }}
           />
         )}
-        <OtherCitiesSection cities={cities.filter((c) => c.slug !== city.slug)} />
+        <OtherCitiesSection
+          cities={cities.filter((c) => c.slug !== city.slug)}
+        />
       </div>
     </EnquiryModalProvider>
   );

@@ -2,10 +2,16 @@ import { Activity, Dumbbell, Medal } from "lucide-react";
 import { paragraphs, splitFirstWord, type SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-export default function SportsFitnessSection({ data }: { data: SectionContent }) {
+export default function SportsFitnessSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   // "An <Active> School Life": only the accent's first word uses the script font
   const [accentWord, accentRest] = splitFirstWord(data.scriptAccent);
-  const activities = (data.activities as { title: string }[]).map((a) => a.title);
+  const activities = (data.activities as { title: string }[]).map(
+    (a) => a.title,
+  );
   const [introPara, ...morePara] = paragraphs(data.description);
   return (
     <section className="py-16 bg-white">

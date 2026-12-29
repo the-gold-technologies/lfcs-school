@@ -1,7 +1,11 @@
 // Server-side client for lfcs-school-cms. Never throws: when the CMS is unset, offline or
 // returns an error, callers get null and fall back to the bundled content snapshot.
 
-const CMS_URL = (process.env.CMS_URL || process.env.NEXT_PUBLIC_CMS_URL || "").replace(/\/$/, "");
+const CMS_URL = (
+  process.env.CMS_URL ||
+  process.env.NEXT_PUBLIC_CMS_URL ||
+  ""
+).replace(/\/$/, "");
 
 // Cached CMS responses are refreshed on demand via /api/revalidate; this is only a safety net
 export const REVALIDATE_SECONDS = 3600;
@@ -14,12 +18,16 @@ export const CmsTag = {
   results: "results",
   site: "site",
   franchiseCities: "franchise-cities",
+  blogPosts: "blog-posts",
   page: (slug: string) => `page:${slug}`,
 };
 
 type CmsJson<T> = { success: boolean; data: T; seo?: unknown; error?: string };
 
-export async function cmsGet<T>(path: string, tags: string[]): Promise<CmsJson<T> | null> {
+export async function cmsGet<T>(
+  path: string,
+  tags: string[],
+): Promise<CmsJson<T> | null> {
   if (!CMS_URL) return null;
   try {
     const res = await fetch(`${CMS_URL}/api${path}`, {
@@ -44,7 +52,9 @@ export async function cmsPostSubmission(
 ): Promise<boolean> {
   const secret = process.env.CMS_SHARED_SECRET;
   if (!CMS_URL || !secret) {
-    console.error("[cms] CMS_URL and CMS_SHARED_SECRET must be set to receive form submissions");
+    console.error(
+      "[cms] CMS_URL and CMS_SHARED_SECRET must be set to receive form submissions",
+    );
     return false;
   }
   const body = new FormData();

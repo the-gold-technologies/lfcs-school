@@ -9,11 +9,17 @@ const pillarStyles = [
   { icon: Star, color: "bg-[#a37ee8]" },
 ];
 
-export default function HowWeEducateSection({ data }: { data: SectionContent }) {
-  const pillars = (data.pillars as { title: string; desc: string }[]).map((p, i) => ({
-    ...p,
-    ...pillarStyles[i % pillarStyles.length],
-  }));
+export default function HowWeEducateSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
+  const pillars = (data.pillars as { title: string; desc: string }[]).map(
+    (p, i) => ({
+      ...p,
+      ...pillarStyles[i % pillarStyles.length],
+    }),
+  );
   return (
     <section className="py-14 md:py-24 bg-[#fcfdfe] relative overflow-hidden">
       {/* Decorative background */}

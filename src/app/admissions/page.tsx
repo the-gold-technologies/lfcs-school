@@ -24,7 +24,10 @@ export default async function AdmissionsPage() {
   return (
     <div className="min-h-screen bg-white font-sans text-gray-800">
       <JsonLd data={schemas} />
-      <AdmissionsHeroSection data={s.AdmissionsHeroSection} headingTag={headingTag} />
+      <AdmissionsHeroSection
+        data={s.AdmissionsHeroSection}
+        headingTag={headingTag}
+      />
       <AdmissionOverviewSection data={s.AdmissionOverviewSection} />
       <AdmissionClassesSection data={s.AdmissionClassesSection} />
       <AdmissionEnquiryFormSection

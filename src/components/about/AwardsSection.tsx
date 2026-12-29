@@ -27,7 +27,10 @@ function AwardImageSlider({ images, alt }: { images: string[]; alt: string }) {
           src={sizedImage(src, 700)}
           alt={alt}
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
-          style={{ opacity: i === active ? 1 : 0, zIndex: i === active ? 1 : 0 }}
+          style={{
+            opacity: i === active ? 1 : 0,
+            zIndex: i === active ? 1 : 0,
+          }}
         />
       ))}
       {images.length > 1 && (
@@ -36,7 +39,10 @@ function AwardImageSlider({ images, alt }: { images: string[]; alt: string }) {
             <span
               key={i}
               className="w-1.5 h-1.5 rounded-full transition-colors duration-300"
-              style={{ backgroundColor: i === active ? "#ffffff" : "rgba(255,255,255,0.5)" }}
+              style={{
+                backgroundColor:
+                  i === active ? "#ffffff" : "rgba(255,255,255,0.5)",
+              }}
             />
           ))}
         </div>
@@ -90,7 +96,10 @@ export default function AwardsSection({ data }: { data: SectionContent }) {
         {/* Awards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 gap-y-12">
           {awards.map((award, index) => (
-            <div key={index} className="flex flex-col items-center group relative pt-6">
+            <div
+              key={index}
+              className="flex flex-col items-center group relative pt-6"
+            >
               <AwardImageSlider images={award.images} alt={award.title} />
 
               {/* Text Content */}

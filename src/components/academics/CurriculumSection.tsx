@@ -1,4 +1,11 @@
-import { BookOpen, Calculator, FlaskConical, Globe, Target, Laptop } from "lucide-react";
+import {
+  BookOpen,
+  Calculator,
+  FlaskConical,
+  Globe,
+  Target,
+  Laptop,
+} from "lucide-react";
 import { splitLastWord, type SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
@@ -15,12 +22,17 @@ const subjectStyles = [
 export default function CurriculumSection({ data }: { data: SectionContent }) {
   // "A curriculum applied for / Developmental <Learning>": the headline's last word starts line two
   const [headLead, headLast] = splitLastWord(data.headline);
-  const subjects = (data.subjects as { title: string; desc: string }[]).map((s, i) => ({
-    ...s,
-    ...subjectStyles[i % subjectStyles.length],
-  }));
+  const subjects = (data.subjects as { title: string; desc: string }[]).map(
+    (s, i) => ({
+      ...s,
+      ...subjectStyles[i % subjectStyles.length],
+    }),
+  );
   return (
-    <section className="py-14 md:py-20 bg-[#fcfdfe] relative overflow-hidden" id="curriculum">
+    <section
+      className="py-14 md:py-20 bg-[#fcfdfe] relative overflow-hidden"
+      id="curriculum"
+    >
       {/* Decorative background */}
       <img
         loading="lazy"
@@ -85,10 +97,15 @@ export default function CurriculumSection({ data }: { data: SectionContent }) {
                   <div
                     className={`w-[44px] h-[44px] rounded-full ${color} flex items-center justify-center shrink-0`}
                   >
-                    <Icon className="w-[20px] h-[20px] text-white" strokeWidth={1.5} />
+                    <Icon
+                      className="w-[20px] h-[20px] text-white"
+                      strokeWidth={1.5}
+                    />
                   </div>
                   <div className="flex flex-col gap-1.5 pt-2.5">
-                    <h4 className="font-bold text-[#0a192f] text-[15px] leading-tight">{title}</h4>
+                    <h4 className="font-bold text-[#0a192f] text-[15px] leading-tight">
+                      {title}
+                    </h4>
                     <p className="whitespace-pre-line text-[14px] text-gray-500 leading-relaxed">
                       {desc}
                     </p>

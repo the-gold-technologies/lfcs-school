@@ -43,7 +43,12 @@ const milestoneStyles = [
 
 export default function OurGrowthSection({ data }: { data: SectionContent }) {
   const milestones = (
-    data.milestones as { year: string; title: string; desc: string; image: string }[]
+    data.milestones as {
+      year: string;
+      title: string;
+      desc: string;
+      image: string;
+    }[]
   ).map((m, i) => ({
     ...milestoneStyles[i % milestoneStyles.length],
     year: m.year,
@@ -103,7 +108,12 @@ export default function OurGrowthSection({ data }: { data: SectionContent }) {
         <div className="relative max-w-[1300px] mx-auto">
           {/* Connecting Dashed Line (Desktop) */}
           <div className="hidden lg:block absolute top-[38px] left-[10%] right-[10%] z-0">
-            <svg width="100%" height="40" viewBox="0 0 800 40" preserveAspectRatio="none">
+            <svg
+              width="100%"
+              height="40"
+              viewBox="0 0 800 40"
+              preserveAspectRatio="none"
+            >
               <path
                 d="M0,20 C133,40 133,0 266,20 C400,40 400,0 533,20 C666,40 666,0 800,20"
                 fill="none"
@@ -116,7 +126,10 @@ export default function OurGrowthSection({ data }: { data: SectionContent }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-6 relative z-10">
             {milestones.map((m, i) => (
-              <div key={i} className="relative flex flex-col items-center group">
+              <div
+                key={i}
+                className="relative flex flex-col items-center group"
+              >
                 {/* Connecting Line (Mobile) */}
                 {i !== milestones.length - 1 && (
                   <div className="lg:hidden absolute top-[76px] bottom-[-48px] left-[50%] w-[2px] border-l-2 border-dashed border-gray-300 -translate-x-1/2 z-0"></div>
@@ -166,7 +179,9 @@ export default function OurGrowthSection({ data }: { data: SectionContent }) {
                   </div>
 
                   {/* Content */}
-                  <h3 className="font-bold text-[#0a192f] text-[17px] mb-2">{m.title}</h3>
+                  <h3 className="font-bold text-[#0a192f] text-[17px] mb-2">
+                    {m.title}
+                  </h3>
                   <p className="whitespace-pre-line text-gray-600 text-[13px] leading-relaxed px-2 pb-6">
                     {m.desc}
                   </p>

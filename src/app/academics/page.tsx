@@ -28,7 +28,10 @@ export default async function AcademicsPage() {
   return (
     <div className="min-h-screen">
       <JsonLd data={schemas} />
-      <AcademicsHeroSection data={s.AcademicsHeroSection} headingTag={headingTag} />
+      <AcademicsHeroSection
+        data={s.AcademicsHeroSection}
+        headingTag={headingTag}
+      />
       <CurriculumSection data={s.CurriculumSection} />
       <AcademicJourneySection data={s.AcademicJourneySection} />
       <TeachingAndLearningSection data={s.TeachingAndLearningSection} />

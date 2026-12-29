@@ -68,7 +68,10 @@ export default function WorkCultureSection({ data }: { data: SectionContent }) {
             </div>
 
             <blockquote className="relative bg-white rounded-[24px] border-l-4 border-lf-gold p-6 shadow-[0_4px_20px_rgb(0,0,0,0.04)]">
-              <Quote className="absolute top-5 right-5 w-8 h-8 text-lf-gold/25" strokeWidth={1.5} />
+              <Quote
+                className="absolute top-5 right-5 w-8 h-8 text-lf-gold/25"
+                strokeWidth={1.5}
+              />
               <p className="whitespace-pre-line font-serif text-[18px] md:text-[20px] text-[#0a192f] leading-snug pr-8">
                 {data.quote}
               </p>

@@ -3,7 +3,13 @@ import Link from "next/link";
 import type { SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-type Banner = { title: string; subtitle: string; ctaText: string; ctaLink: string; image: string };
+type Banner = {
+  title: string;
+  subtitle: string;
+  ctaText: string;
+  ctaLink: string;
+  image: string;
+};
 
 // The first CMS banner uses the burgundy design, the second the gold design
 export default function CTABanners({ data }: { data: SectionContent }) {
@@ -19,13 +25,18 @@ export default function CTABanners({ data }: { data: SectionContent }) {
                 decoding="async"
                 src={sizedImage(admissions.image, 900)}
                 className="w-full h-full object-cover opacity-60 mix-blend-multiply grayscale"
-                style={{ maskImage: "linear-gradient(to left, black 40%, transparent)" }}
+                style={{
+                  maskImage: "linear-gradient(to left, black 40%, transparent)",
+                }}
                 alt={admissions.title}
               />
             </div>
             <div className="relative z-10 w-full md:w-2/3">
               <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-6 shadow-lg">
-                <GraduationCap className="w-6 h-6 text-lf-burgundy" strokeWidth={1.5} />
+                <GraduationCap
+                  className="w-6 h-6 text-lf-burgundy"
+                  strokeWidth={1.5}
+                />
               </div>
               <h2 className="text-[26px] md:text-[32px] font-serif text-white mb-2 leading-tight">
                 {admissions.title}
@@ -51,7 +62,9 @@ export default function CTABanners({ data }: { data: SectionContent }) {
                 decoding="async"
                 src={sizedImage(partner.image, 900)}
                 className="w-full h-full object-cover opacity-40 mix-blend-multiply grayscale"
-                style={{ maskImage: "linear-gradient(to left, black 40%, transparent)" }}
+                style={{
+                  maskImage: "linear-gradient(to left, black 40%, transparent)",
+                }}
                 alt={partner.title}
               />
             </div>

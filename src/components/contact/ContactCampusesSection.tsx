@@ -50,7 +50,10 @@ export default function ContactCampusesSection({
                 </h3>
 
                 <div className="flex items-start gap-2 text-[12.5px] text-white/85 leading-snug mb-3">
-                  <MapPin className="w-3.5 h-3.5 text-[#dfae19] mt-0.5 shrink-0" strokeWidth={2} />
+                  <MapPin
+                    className="w-3.5 h-3.5 text-[#dfae19] mt-0.5 shrink-0"
+                    strokeWidth={2}
+                  />
                   <span>{school.address}</span>
                 </div>
 

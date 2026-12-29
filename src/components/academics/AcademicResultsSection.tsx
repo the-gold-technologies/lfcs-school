@@ -46,9 +46,18 @@ const RankRibbon = ({ label }: { label: string }) => (
   </div>
 );
 
-const FeaturedTopper = ({ topper, badge }: { topper: Topper; badge: string }) => (
+const FeaturedTopper = ({
+  topper,
+  badge,
+}: {
+  topper: Topper;
+  badge: string;
+}) => (
   <div className="flex flex-col items-center text-center">
-    <Crown className="w-8 h-8 text-[#dfae19] fill-[#dfae19]/30 mb-1" strokeWidth={1.5} />
+    <Crown
+      className="w-8 h-8 text-[#dfae19] fill-[#dfae19]/30 mb-1"
+      strokeWidth={1.5}
+    />
     <div className="relative w-32 h-32 sm:w-36 sm:h-36">
       <div className="absolute inset-0 rounded-full border-4 border-[#dfae19] z-10"></div>
       <div className="absolute -top-1 -left-1 w-9 h-9 rounded-full bg-[#9c1f38] text-white flex items-center justify-center font-bold text-[13px] z-20 border-2 border-white shadow-sm">
@@ -65,8 +74,12 @@ const FeaturedTopper = ({ topper, badge }: { topper: Topper; badge: string }) =>
       </div>
     </div>
     <RankRibbon label={badge} />
-    <div className="text-[30px] font-bold text-[#9c1f38] leading-none">{topper.percent}</div>
-    <div className="text-[#0a192f] font-semibold text-[15px] mt-1.5">{topper.name}</div>
+    <div className="text-[30px] font-bold text-[#9c1f38] leading-none">
+      {topper.percent}
+    </div>
+    <div className="text-[#0a192f] font-semibold text-[15px] mt-1.5">
+      {topper.name}
+    </div>
   </div>
 );
 
@@ -86,7 +99,9 @@ const TopperCard = ({ topper }: { topper: Topper }) => (
     <div className="text-[17px] font-bold text-[#9c1f38] leading-tight mt-2.5">
       {topper.percent}
     </div>
-    <div className="text-gray-600 text-[12px] font-medium leading-snug mt-0.5">{topper.name}</div>
+    <div className="text-gray-600 text-[12px] font-medium leading-snug mt-0.5">
+      {topper.name}
+    </div>
   </div>
 );
 
@@ -205,7 +220,9 @@ export default function AcademicResultsSection({
                     {percent ? value.slice(0, -1) : value}
                     {percent && <span className="text-xl">%</span>}
                   </div>
-                  <div className="text-[12px] text-gray-500 font-medium leading-tight">{label}</div>
+                  <div className="text-[12px] text-gray-500 font-medium leading-tight">
+                    {label}
+                  </div>
                 </div>
               </div>
             );

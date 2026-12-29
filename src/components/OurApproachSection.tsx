@@ -85,7 +85,9 @@ export default function OurApproachSection({ data }: { data: SectionContent }) {
             >
               {cards.map((card, i) => (
                 <div key={i} className="relative snap-start shrink-0">
-                  {i === 0 && <div className="absolute -inset-0.5 rounded-[24px]"></div>}
+                  {i === 0 && (
+                    <div className="absolute -inset-0.5 rounded-[24px]"></div>
+                  )}
                   <div className="w-[200px] h-[280px] rounded-[24px] overflow-hidden relative group border-[1.5px] border-white/20 bg-[#0a192f]">
                     <img
                       loading="lazy"

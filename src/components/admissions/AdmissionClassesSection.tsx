@@ -1,9 +1,16 @@
 import Image from "next/image";
 import { ArrowRight, Info } from "lucide-react";
-import { stageStyles, type StageContent } from "@/components/academics/AcademicJourneySection";
+import {
+  stageStyles,
+  type StageContent,
+} from "@/components/academics/AcademicJourneySection";
 import { splitFirstWord, type SectionContent } from "@/lib/content";
 
-export default function AdmissionClassesSection({ data }: { data: SectionContent }) {
+export default function AdmissionClassesSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   const stages = (data.classes as StageContent[]).map((stage, i) => ({
     ...stage,
     ...stageStyles[i % stageStyles.length],
@@ -85,7 +92,9 @@ export default function AdmissionClassesSection({ data }: { data: SectionContent
               </div>
               <div className={`hidden sm:block h-1 ${stage.bgColor}`} />
               <div className="p-4 sm:p-5 flex flex-col flex-1">
-                <span className={`text-[12px] font-bold tracking-wider ${stage.textColor} mb-1`}>
+                <span
+                  className={`text-[12px] font-bold tracking-wider ${stage.textColor} mb-1`}
+                >
                   {stage.grades.replace(/[[\]]/g, "")}
                 </span>
                 <h3 className="font-serif text-[20px] text-[#0a192f] leading-snug mb-2">
@@ -100,7 +109,10 @@ export default function AdmissionClassesSection({ data }: { data: SectionContent
         </div>
 
         <div className="mt-8 flex items-start gap-3 rounded-[18px] bg-[#fdf6e3] border border-[#dfae19]/20 px-5 py-4 max-w-3xl">
-          <Info className="w-5 h-5 text-lf-gold shrink-0 mt-0.5" strokeWidth={2} />
+          <Info
+            className="w-5 h-5 text-lf-gold shrink-0 mt-0.5"
+            strokeWidth={2}
+          />
           <p className="whitespace-pre-line text-[14px] text-gray-600 leading-relaxed">
             {data.noticeText}
           </p>

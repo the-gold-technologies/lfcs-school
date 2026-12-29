@@ -1,5 +1,7 @@
 import {
+  blogPostPath,
   franchiseCityPath,
+  getBlogPosts,
   getFranchiseCities,
   getPage,
   getSite,
@@ -34,9 +36,16 @@ export async function GET() {
     .filter(({ seo }) => !seo?.noIndex)
     .map(({ slug, seo }) => {
       const loc = seo?.canonicalUrl || absoluteUrl(PAGE_ROUTES[slug].path);
-      const changefreq = slug === "news-and-events" || slug === "home" ? "weekly" : "monthly";
+      const changefreq =
+        slug === "news-and-events" || slug === "home" || slug === "blog"
+          ? "weekly"
+          : "monthly";
       const priority =
-        slug === "home" ? 1 : slug === "admissions" || slug === "our-school" ? 0.9 : 0.7;
+        slug === "home"
+          ? 1
+          : slug === "admissions" || slug === "our-school"
+            ? 0.9
+            : 0.7;
       return `<url>\n<loc>${xmlEscape(loc)}</loc>\n<lastmod>${lastmod}</lastmod>\n<changefreq>${changefreq}</changefreq>\n<priority>${priority}</priority>\n</url>`;
     });
 
@@ -45,14 +54,27 @@ export async function GET() {
     .filter((c) => !c.noIndex)
     .map((c) => {
       const loc = c.canonicalUrl || absoluteUrl(franchiseCityPath(c.slug));
-      const cityLastmod = c.updatedAt ? new Date(c.updatedAt).toISOString() : lastmod;
+      const cityLastmod = c.updatedAt
+        ? new Date(c.updatedAt).toISOString()
+        : lastmod;
       return `<url>\n<loc>${xmlEscape(loc)}</loc>\n<lastmod>${cityLastmod}</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>`;
     });
 
+  // Blog posts (CMS → Blog), skipping any marked "noindex"
+  const postUrls = (await getBlogPosts())
+    .filter((p) => !p.noIndex)
+    .map((p) => {
+      const loc = p.canonicalUrl || absoluteUrl(blogPostPath(p.slug));
+      const postLastmod = new Date(p.updatedAt || p.publishedAt).toISOString();
+      return `<url>\n<loc>${xmlEscape(loc)}</loc>\n<lastmod>${postLastmod}</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>`;
+    });
+
   return xmlResponse(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...urls, ...cityUrls].join("\n")}\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...urls, ...cityUrls, ...postUrls].join("\n")}\n</urlset>\n`,
   );
 }
 
 const xmlResponse = (xml: string) =>
-  new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
+  new Response(xml, {
+    headers: { "Content-Type": "application/xml; charset=utf-8" },
+  });

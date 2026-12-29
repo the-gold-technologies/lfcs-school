@@ -7,9 +7,15 @@ import { sizedImage } from "@/lib/image";
 
 type Filter = string;
 
-export default function GalleryGrid({ photos: galleryImages }: { photos: GalleryPhoto[] }) {
+export default function GalleryGrid({
+  photos: galleryImages,
+}: {
+  photos: GalleryPhoto[];
+}) {
   // Filter tabs follow the categories in the order photos appear in the CMS
-  const galleryCategories = [...new Set(galleryImages.map((img) => img.category))];
+  const galleryCategories = [
+    ...new Set(galleryImages.map((img) => img.category)),
+  ];
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -72,7 +78,9 @@ export default function GalleryGrid({ photos: galleryImages }: { photos: Gallery
               {filter === "All" ? "All Photos" : filter}
               <span
                 className={`text-[11px] px-2 py-0.5 rounded-full ${
-                  activeFilter === filter ? "bg-white/20 text-white" : "bg-gray-100 text-gray-500"
+                  activeFilter === filter
+                    ? "bg-white/20 text-white"
+                    : "bg-gray-100 text-gray-500"
                 }`}
               >
                 {countFor(filter)}
@@ -172,7 +180,10 @@ export default function GalleryGrid({ photos: galleryImages }: { photos: Gallery
             )}
           </div>
 
-          <div className="px-4 py-5 text-center" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="px-4 py-5 text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
             <span className="text-[#dfae19] text-[11px] font-bold uppercase tracking-wider">
               {current.category}
             </span>

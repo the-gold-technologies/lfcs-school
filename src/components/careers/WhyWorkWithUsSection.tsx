@@ -1,8 +1,19 @@
-import { Target, Users, GraduationCap, HeartHandshake, type LucideIcon } from "lucide-react";
+import {
+  Target,
+  Users,
+  GraduationCap,
+  HeartHandshake,
+  type LucideIcon,
+} from "lucide-react";
 import { paragraphs, type SectionContent } from "@/lib/content";
 
 // The CMS stores each highlight's icon by name; card colours follow CMS order
-const highlightIcons: Record<string, LucideIcon> = { Target, Users, GraduationCap, HeartHandshake };
+const highlightIcons: Record<string, LucideIcon> = {
+  Target,
+  Users,
+  GraduationCap,
+  HeartHandshake,
+};
 const highlightStyles = [
   { bg: "bg-[#fbeef2]", color: "text-lf-burgundy" },
   { bg: "bg-[#edf1e8]", color: "text-lf-olive" },
@@ -10,15 +21,19 @@ const highlightStyles = [
   { bg: "bg-[#f8ede4]", color: "text-lf-orange" },
 ];
 
-export default function WhyWorkWithUsSection({ data }: { data: SectionContent }) {
-  const highlights = (data.highlights as { icon: string; title: string; text: string }[]).map(
-    (h, i) => ({
-      ...highlightStyles[i % highlightStyles.length],
-      icon: highlightIcons[h.icon] ?? Target,
-      title: h.title,
-      text: h.text,
-    }),
-  );
+export default function WhyWorkWithUsSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
+  const highlights = (
+    data.highlights as { icon: string; title: string; text: string }[]
+  ).map((h, i) => ({
+    ...highlightStyles[i % highlightStyles.length],
+    icon: highlightIcons[h.icon] ?? Target,
+    title: h.title,
+    text: h.text,
+  }));
   return (
     <section className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -68,7 +83,9 @@ export default function WhyWorkWithUsSection({ data }: { data: SectionContent })
               >
                 <Icon className={`w-5 h-5 ${color}`} strokeWidth={2} />
               </div>
-              <h3 className="font-serif text-[20px] text-[#0a192f] leading-snug mb-2">{title}</h3>
+              <h3 className="font-serif text-[20px] text-[#0a192f] leading-snug mb-2">
+                {title}
+              </h3>
               <p className="whitespace-pre-line text-gray-500 text-[14px] leading-relaxed">
                 {text}
               </p>

@@ -4,16 +4,45 @@ import { sizedImage } from "@/lib/image";
 
 // Colours for each learning stage, in CMS order (also used by the Admissions class cards)
 export const stageStyles = [
-  { bgColor: "bg-[#ffb703]", textColor: "text-[#ffb703]", lightBg: "bg-[#ffb703]/10" },
-  { bgColor: "bg-[#2a9d8f]", textColor: "text-[#2a9d8f]", lightBg: "bg-[#2a9d8f]/10" },
-  { bgColor: "bg-[#0077b6]", textColor: "text-[#0077b6]", lightBg: "bg-[#0077b6]/10" },
-  { bgColor: "bg-[#7209b7]", textColor: "text-[#7209b7]", lightBg: "bg-[#7209b7]/10" },
-  { bgColor: "bg-[#ff4d6d]", textColor: "text-[#ff4d6d]", lightBg: "bg-[#ff4d6d]/10" },
+  {
+    bgColor: "bg-[#ffb703]",
+    textColor: "text-[#ffb703]",
+    lightBg: "bg-[#ffb703]/10",
+  },
+  {
+    bgColor: "bg-[#2a9d8f]",
+    textColor: "text-[#2a9d8f]",
+    lightBg: "bg-[#2a9d8f]/10",
+  },
+  {
+    bgColor: "bg-[#0077b6]",
+    textColor: "text-[#0077b6]",
+    lightBg: "bg-[#0077b6]/10",
+  },
+  {
+    bgColor: "bg-[#7209b7]",
+    textColor: "text-[#7209b7]",
+    lightBg: "bg-[#7209b7]/10",
+  },
+  {
+    bgColor: "bg-[#ff4d6d]",
+    textColor: "text-[#ff4d6d]",
+    lightBg: "bg-[#ff4d6d]/10",
+  },
 ];
 
-export type StageContent = { title: string; grades: string; desc: string; image: string };
+export type StageContent = {
+  title: string;
+  grades: string;
+  desc: string;
+  image: string;
+};
 
-export default function AcademicJourneySection({ data }: { data: SectionContent }) {
+export default function AcademicJourneySection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   const stages = (data.stages as StageContent[]).map((stage, i) => ({
     ...stage,
     ...stageStyles[i % stageStyles.length],
@@ -64,7 +93,10 @@ export default function AcademicJourneySection({ data }: { data: SectionContent 
         <div className="relative pt-12 pb-24">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 xl:gap-5 z-10 relative">
             {stages.map((stage, index) => (
-              <div key={index} className="flex flex-col items-center group relative">
+              <div
+                key={index}
+                className="flex flex-col items-center group relative"
+              >
                 {/* Card */}
                 <div className="w-full bg-white rounded-[32px] shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col relative z-10 transition-transform duration-300 group-hover:-translate-y-2 h-[480px]">
                   {/* Colored Header Area (50%) */}
@@ -82,10 +114,14 @@ export default function AcademicJourneySection({ data }: { data: SectionContent 
 
                   {/* Text Content (50%) */}
                   <div className="p-4 md:p-6 flex flex-col items-center text-center h-1/2 shrink-0">
-                    <h3 className={`font-bold text-[19px] mb-1 ${stage.textColor}`}>
+                    <h3
+                      className={`font-bold text-[19px] mb-1 ${stage.textColor}`}
+                    >
                       {stage.title}
                     </h3>
-                    <div className={`font-bold text-[15px] mb-4 ${stage.textColor}`}>
+                    <div
+                      className={`font-bold text-[15px] mb-4 ${stage.textColor}`}
+                    >
                       {stage.grades}
                     </div>
                     <p className="whitespace-pre-line text-gray-500 text-[13px] leading-relaxed">

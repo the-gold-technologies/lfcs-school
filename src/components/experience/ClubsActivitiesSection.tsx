@@ -13,20 +13,35 @@ import { splitAfterSentence, type SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
 // Badge icon for each club card, in CMS order
-const clubIcons = [Trophy, Lightbulb, Code, MessageSquare, BookOpen, Palette, Activity, Music];
+const clubIcons = [
+  Trophy,
+  Lightbulb,
+  Code,
+  MessageSquare,
+  BookOpen,
+  Palette,
+  Activity,
+  Music,
+];
 
-export default function ClubsActivitiesSection({ data }: { data: SectionContent }) {
-  const activities = (data.clubs as { name: string; bg: string; image: string }[]).map(
-    (club, i) => ({
-      ...club,
-      Icon: clubIcons[i % clubIcons.length],
-    }),
-  );
+export default function ClubsActivitiesSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
+  const activities = (
+    data.clubs as { name: string; bg: string; image: string }[]
+  ).map((club, i) => ({
+    ...club,
+    Icon: clubIcons[i % clubIcons.length],
+  }));
   // The CMS headline repeats the script word ("Discover an Interest. ..."), so drop it here;
   // from md up the heading breaks after its first sentence
   const accent = (data.scriptAccent as string).trim();
   const headline = (data.headline as string).trim();
-  const rest = headline.startsWith(accent) ? headline.slice(accent.length).trim() : headline;
+  const rest = headline.startsWith(accent)
+    ? headline.slice(accent.length).trim()
+    : headline;
   const [restLead, restTail] = splitAfterSentence(rest);
   return (
     <section className="py-16 bg-white relative overflow-hidden">
@@ -99,7 +114,9 @@ export default function ClubsActivitiesSection({ data }: { data: SectionContent 
         </div>
 
         {/* Client Note */}
-        <div className="mt-12 text-center text-[13px] text-gray-400 italic">{data.clientNote}</div>
+        <div className="mt-12 text-center text-[13px] text-gray-400 italic">
+          {data.clientNote}
+        </div>
       </div>
     </section>
   );

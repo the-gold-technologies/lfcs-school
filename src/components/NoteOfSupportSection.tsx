@@ -3,7 +3,11 @@ import Link from "next/link";
 import type { SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-export default function NoteOfSupportSection({ data }: { data: SectionContent }) {
+export default function NoteOfSupportSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   const notes = (
     data.endorsements as {
       name: string;

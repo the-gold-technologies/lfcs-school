@@ -1,7 +1,13 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { ArrowRight, CheckCircle2, FileText, Loader2, Upload } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  FileText,
+  Loader2,
+  Upload,
+} from "lucide-react";
 import { submitCareerProfile, type FormState } from "@/app/actions/enquiries";
 import { CV_EXTENSIONS, MAX_CV_BYTES } from "./careersData";
 
@@ -29,9 +35,12 @@ export default function CareerProfileForm({
   teachingRoles,
   administrativeRoles,
 }: CareerProfileFormProps) {
-  const [state, formAction, pending] = useActionState<FormState, FormData>(submitCareerProfile, {
-    status: "idle",
-  });
+  const [state, formAction, pending] = useActionState<FormState, FormData>(
+    submitCareerProfile,
+    {
+      status: "idle",
+    },
+  );
   const [area, setArea] = useState("");
   const [cvName, setCvName] = useState("");
   const [cvError, setCvError] = useState("");
@@ -47,7 +56,10 @@ export default function CareerProfileForm({
   function onCvChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     let error = "";
-    if (file && !CV_EXTENSIONS.some((ext) => file.name.toLowerCase().endsWith(ext))) {
+    if (
+      file &&
+      !CV_EXTENSIONS.some((ext) => file.name.toLowerCase().endsWith(ext))
+    ) {
       error = "Please upload your CV as a PDF or Word document.";
     } else if (file && file.size > MAX_CV_BYTES) {
       error = "Your CV must be 5 MB or smaller.";
@@ -83,21 +95,27 @@ export default function CareerProfileForm({
           </span>
         </h2>
         <p className="text-gray-600 text-[14.5px] leading-relaxed">
-          Tell us about your experience, skills and area of interest, and our team can consider your
-          profile for relevant opportunities as they arise.
+          Tell us about your experience, skills and area of interest, and our
+          team can consider your profile for relevant opportunities as they
+          arise.
         </p>
       </div>
 
       {state.status === "success" ? (
         <div className="flex flex-col items-center text-center py-10">
           <div className="w-16 h-16 rounded-full bg-[#edf1e8] flex items-center justify-center mb-6">
-            <CheckCircle2 className="w-8 h-8 text-[#66733a]" strokeWidth={1.5} />
+            <CheckCircle2
+              className="w-8 h-8 text-[#66733a]"
+              strokeWidth={1.5}
+            />
           </div>
-          <h3 className="font-serif text-[26px] font-medium text-[#0a192f] mb-3">Thank You</h3>
+          <h3 className="font-serif text-[26px] font-medium text-[#0a192f] mb-3">
+            Thank You
+          </h3>
           <p className="text-gray-600 text-[14.5px] max-w-md leading-relaxed">
-            Thank you for your interest in a career with Little Flower Group of Schools. Your
-            profile has been received, and our team will consider it for relevant opportunities as
-            they arise.
+            Thank you for your interest in a career with Little Flower Group of
+            Schools. Your profile has been received, and our team will consider
+            it for relevant opportunities as they arise.
           </p>
         </div>
       ) : (
@@ -112,7 +130,9 @@ export default function CareerProfileForm({
             className="hidden"
           />
 
-          <p className="text-gray-500 text-[13.5px] -mb-2">Fields marked * are required.</p>
+          <p className="text-gray-500 text-[13.5px] -mb-2">
+            Fields marked * are required.
+          </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="sm:col-span-2">
@@ -178,7 +198,12 @@ export default function CareerProfileForm({
               <label className={labelClass} htmlFor="role">
                 Role of Interest
               </label>
-              <select id="role" name="role" defaultValue="" className={inputClass}>
+              <select
+                id="role"
+                name="role"
+                defaultValue=""
+                className={inputClass}
+              >
                 <option value="">Any suitable role</option>
                 {roleOptions.map((role) => (
                   <option key={role} value={role}>
@@ -191,7 +216,12 @@ export default function CareerProfileForm({
               <label className={labelClass} htmlFor="experience">
                 Experience
               </label>
-              <select id="experience" name="experience" defaultValue="" className={inputClass}>
+              <select
+                id="experience"
+                name="experience"
+                defaultValue=""
+                className={inputClass}
+              >
                 <option value="">Select experience</option>
                 {experienceOptions.map((option) => (
                   <option key={option} value={option}>
@@ -204,7 +234,12 @@ export default function CareerProfileForm({
               <label className={labelClass} htmlFor="campus">
                 Preferred Campus
               </label>
-              <select id="campus" name="campus" defaultValue="" className={inputClass}>
+              <select
+                id="campus"
+                name="campus"
+                defaultValue=""
+                className={inputClass}
+              >
                 <option value="">Any / Not sure</option>
                 {campuses.map((name) => (
                   <option key={name} value={name}>
@@ -235,9 +270,15 @@ export default function CareerProfileForm({
               >
                 <span className="w-10 h-10 rounded-full bg-[#fbeef2] flex items-center justify-center shrink-0">
                   {cvName ? (
-                    <FileText className="w-5 h-5 text-lf-burgundy" strokeWidth={2} />
+                    <FileText
+                      className="w-5 h-5 text-lf-burgundy"
+                      strokeWidth={2}
+                    />
                   ) : (
-                    <Upload className="w-5 h-5 text-lf-burgundy" strokeWidth={2} />
+                    <Upload
+                      className="w-5 h-5 text-lf-burgundy"
+                      strokeWidth={2}
+                    />
                   )}
                 </span>
                 <span className="min-w-0">
@@ -258,7 +299,9 @@ export default function CareerProfileForm({
                 />
               </label>
               {cvError && (
-                <p className="whitespace-pre-line text-[12.5px] text-red-700 mt-2">{cvError}</p>
+                <p className="whitespace-pre-line text-[12.5px] text-red-700 mt-2">
+                  {cvError}
+                </p>
               )}
             </div>
           </div>
@@ -280,9 +323,15 @@ export default function CareerProfileForm({
             <span>{pending ? "Sending..." : "Submit Your Profile"}</span>
             <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
               {pending ? (
-                <Loader2 className="w-4 h-4 text-lf-burgundy animate-spin" strokeWidth={3} />
+                <Loader2
+                  className="w-4 h-4 text-lf-burgundy animate-spin"
+                  strokeWidth={3}
+                />
               ) : (
-                <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
+                <ArrowRight
+                  className="w-4 h-4 text-lf-burgundy"
+                  strokeWidth={3}
+                />
               )}
             </span>
           </button>

@@ -11,7 +11,11 @@ const palette = [
   { bg: "#fbeef1", color: "#842b46" },
 ];
 
-export default function CityContentSection({ sections }: { sections: FranchiseSection[] }) {
+export default function CityContentSection({
+  sections,
+}: {
+  sections: FranchiseSection[];
+}) {
   return (
     <section className="py-16 md:py-20 bg-[#fdfdfc]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 flex flex-col gap-5 md:gap-6">

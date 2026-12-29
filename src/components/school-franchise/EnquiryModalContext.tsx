@@ -8,10 +8,12 @@ type EnquiryModalContextValue = {
   closeModal: () => void;
 };
 
-export const EnquiryModalContext = createContext<EnquiryModalContextValue | null>(null);
+export const EnquiryModalContext =
+  createContext<EnquiryModalContextValue | null>(null);
 
 export function useEnquiryModal() {
   const ctx = useContext(EnquiryModalContext);
-  if (!ctx) throw new Error("useEnquiryModal must be used within EnquiryModalProvider");
+  if (!ctx)
+    throw new Error("useEnquiryModal must be used within EnquiryModalProvider");
   return ctx;
 }

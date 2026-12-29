@@ -8,5 +8,7 @@ export async function GET() {
   if (site.sitemapEnabled && !/^sitemap:/im.test(body))
     body += `\n\nSitemap: ${SITE_URL}/sitemap.xml`;
   if (!site.sitemapEnabled) body = body.replace(/^sitemap:.*$/gim, "").trim();
-  return new Response(body + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(body + "\n", {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
 }

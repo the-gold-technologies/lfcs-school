@@ -1,9 +1,21 @@
 // Page metadata and JSON-LD built from CMS SEO settings: Global SEO drives the home page and
 // site-wide defaults, Page SEO drives every other page.
 import type { Metadata } from "next";
-import { getCampuses, getPage, getSite, type PageSlug, type SiteConfig } from "@/lib/content";
+import {
+  getCampuses,
+  getPage,
+  getSite,
+  type PageSlug,
+  type SiteConfig,
+} from "@/lib/content";
 
-export const SITE_URL = (process.env.CMS_URL || "").replace(/\/$/, "");
+// Public address of this website (canonical URLs, sitemap, structured data). Not CMS_URL:
+// that is the CMS's own address.
+export const SITE_URL = (
+  process.env.SITE_URL ||
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://lfcsschools.com"
+).replace(/\/$/, "");
 
 // Public route and breadcrumb label for every CMS page
 export const PAGE_ROUTES: Record<PageSlug, { path: string; name: string }> = {
@@ -18,10 +30,13 @@ export const PAGE_ROUTES: Record<PageSlug, { path: string; name: string }> = {
   contact: { path: "/contact", name: "Contact Us" },
   "news-and-events": { path: "/news-&-events", name: "News & Events" },
   gallery: { path: "/gallery", name: "Photo Gallery" },
+  blog: { path: "/blog", name: "Blog" },
 };
 
 export const absoluteUrl = (path: string) =>
-  path.startsWith("http") ? path : `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  path.startsWith("http")
+    ? path
+    : `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
 // Keywords are stored as a comma-separated string in the CMS
 const keywordList = (keywords?: string | null) =>
@@ -30,7 +45,12 @@ const keywordList = (keywords?: string | null) =>
     .map((k) => k.trim())
     .filter(Boolean);
 
-function socialMetadata(title: string, description: string, url: string, image?: string): Metadata {
+function socialMetadata(
+  title: string,
+  description: string,
+  url: string,
+  image?: string,
+): Metadata {
   const images = image ? [{ url: image, alt: title }] : undefined;
   return {
     openGraph: {
@@ -65,7 +85,10 @@ export async function buildHomeMetadata(image?: string): Promise<Metadata> {
 }
 
 // Inner pages: Page SEO settings, falling back to the page name and site description
-export async function buildPageMetadata(slug: PageSlug, image?: string): Promise<Metadata> {
+export async function buildPageMetadata(
+  slug: PageSlug,
+  image?: string,
+): Promise<Metadata> {
   const [{ seo }, site] = await Promise.all([getPage(slug), getSite()]);
   const route = PAGE_ROUTES[slug];
   const title = seo?.metaTitle || `${route.name} | ${site.siteTitle}`;
@@ -78,7 +101,12 @@ export async function buildPageMetadata(slug: PageSlug, image?: string): Promise
     alternates: { canonical },
     robots: seo?.noIndex ? { index: false, follow: true } : undefined,
     // Pages without their own image share the school logo
-    ...socialMetadata(title, description, canonical, image || site.logo || undefined),
+    ...socialMetadata(
+      title,
+      description,
+      canonical,
+      image || site.logo || undefined,
+    ),
   };
 }
 
@@ -93,7 +121,9 @@ export function parseCmsSchema(schema?: string | null): JsonLdObject[] {
   if (!schema?.trim()) return [];
   try {
     const parsed = JSON.parse(schema);
-    return (Array.isArray(parsed) ? parsed : [parsed]).filter((s) => s && typeof s === "object");
+    return (Array.isArray(parsed) ? parsed : [parsed]).filter(
+      (s) => s && typeof s === "object",
+    );
   } catch {
     console.error("[seo] Ignoring invalid JSON-LD schema from the CMS");
     return [];
@@ -107,7 +137,9 @@ function sameAs(site: SiteConfig) {
     site.youtubeUrl,
     site.linkedinUrl,
     site.socialLinks.twitter,
-  ].filter((url): url is string => typeof url === "string" && url.startsWith("http"));
+  ].filter(
+    (url): url is string => typeof url === "string" && url.startsWith("http"),
+  );
 }
 
 // Site-wide schema: the school group, its 8 campuses and the website. A Global SEO schema
@@ -120,9 +152,11 @@ export async function siteSchemas(): Promise<JsonLdObject[]> {
     getPage("about"),
   ]);
   const custom = parseCmsSchema(site.schema);
-  const officeAddress: string | undefined = contact.sections.ContactFormSection?.address;
+  const officeAddress: string | undefined =
+    contact.sections.ContactFormSection?.address;
   const founded = (
-    about.sections.OurStorySection?.stats as { label: string; value: string }[] | undefined
+    about.sections.OurStorySection?.stats as
+      { label: string; value: string }[] | undefined
   )?.find((s) => /found/i.test(s.label))?.value;
 
   const organization: JsonLdObject = {
@@ -180,7 +214,12 @@ export async function pageSchemas(
   const url = seo?.canonicalUrl || absoluteUrl(route.path);
 
   const webPage: JsonLdObject = {
-    "@type": slug === "about" ? "AboutPage" : slug === "contact" ? "ContactPage" : "WebPage",
+    "@type":
+      slug === "about"
+        ? "AboutPage"
+        : slug === "contact"
+          ? "ContactPage"
+          : "WebPage",
     "@id": `${url}#webpage`,
     url,
     name: seo?.metaTitle || route.name,
@@ -219,6 +258,8 @@ const HEADING_TAGS: HeadingTag[] = ["h1", "h2", "h3", "h4", "h5", "h6"];
 // Page SEO (every other page); h1 unless the CMS says otherwise
 export async function heroHeadingTag(slug: PageSlug): Promise<HeadingTag> {
   const value =
-    slug === "home" ? (await getSite()).headingOptions : (await getPage(slug)).seo?.headingOptions;
+    slug === "home"
+      ? (await getSite()).headingOptions
+      : (await getPage(slug)).seo?.headingOptions;
   return HEADING_TAGS.find((tag) => tag === value) ?? "h1";
 }

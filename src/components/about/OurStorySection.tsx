@@ -10,7 +10,10 @@ const statStyles = [
 export default function OurStorySection({ data }: { data: SectionContent }) {
   const stats = data.stats as { value: string; label: string }[];
   return (
-    <section id="our-story" className="py-20  bg-white relative overflow-hidden">
+    <section
+      id="our-story"
+      className="py-20  bg-white relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 relative z-10">
         <div className="flex flex-col lg:flex-row gap-16 items-center">
           {/* Left: Text Content */}
@@ -55,7 +58,9 @@ export default function OurStorySection({ data }: { data: SectionContent }) {
                       <Icon className={`w-6 h-6 ${color}`} strokeWidth={1.5} />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#0a192f] text-[18px]">{value}</h4>
+                      <h4 className="font-bold text-[#0a192f] text-[18px]">
+                        {value}
+                      </h4>
                       <p className="whitespace-pre-line text-[12px] text-gray-500 font-medium uppercase tracking-wide">
                         {label}
                       </p>

@@ -6,7 +6,10 @@ type Principal = { name: string; school: string; city: string; image: string };
 export default function FacultySection({ data }: { data: SectionContent }) {
   const principals = data.principals as Principal[];
   return (
-    <section className="py-16 md:py-24 bg-white relative overflow-hidden" id="faculty">
+    <section
+      className="py-16 md:py-24 bg-white relative overflow-hidden"
+      id="faculty"
+    >
       {/* Decorative Image */}
       <img
         loading="lazy"

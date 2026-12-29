@@ -16,7 +16,13 @@ import { sizedImage } from "@/lib/image";
 // Icons for the feature highlights, in CMS order
 const featureIcons = [Trophy, Lightbulb, Microscope, LayoutGrid, ShieldCheck];
 
-function AutoImageColumn({ images, delayMs }: { images: string[]; delayMs: number }) {
+function AutoImageColumn({
+  images,
+  delayMs,
+}: {
+  images: string[];
+  delayMs: number;
+}) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -52,7 +58,9 @@ export default function ExperienceSection({ data }: { data: SectionContent }) {
   // CMS photos are split into three consecutive groups, one per auto-cycling column
   const photos = (data.photos as { image: string }[]).map((p) => p.image);
   const perColumn = Math.ceil(photos.length / 3);
-  const columnImages = [0, 1, 2].map((c) => photos.slice(c * perColumn, (c + 1) * perColumn));
+  const columnImages = [0, 1, 2].map((c) =>
+    photos.slice(c * perColumn, (c + 1) * perColumn),
+  );
   const features = data.features as string[];
   return (
     <section className="py-14 md:py-24 bg-[#fcfdfe]">
@@ -100,7 +108,9 @@ export default function ExperienceSection({ data }: { data: SectionContent }) {
                     >
                       <Icon
                         className={
-                          last ? "w-[20px] h-[20px] md:w-[24px] md:h-[24px]" : "w-[24px] h-[24px]"
+                          last
+                            ? "w-[20px] h-[20px] md:w-[24px] md:h-[24px]"
+                            : "w-[24px] h-[24px]"
                         }
                         strokeWidth={1.5}
                       />

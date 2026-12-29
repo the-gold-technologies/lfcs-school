@@ -125,8 +125,9 @@ export default function StudentAchievementsSection() {
             </h2>
           </div>
           <p className="text-[15px] text-gray-600 leading-relaxed md:max-w-sm md:text-right">
-            Every achievement reflects effort and preparation. At LFCS, we celebrate students who
-            excel in academics, sports, cultural activities and competitions.
+            Every achievement reflects effort and preparation. At LFCS, we
+            celebrate students who excel in academics, sports, cultural
+            activities and competitions.
           </p>
         </div>
 
@@ -173,7 +174,9 @@ export default function StudentAchievementsSection() {
                         </div>
                       )}
                       <div>
-                        <div className="font-bold text-[#0a192f] text-[14px]">{student.name}</div>
+                        <div className="font-bold text-[#0a192f] text-[14px]">
+                          {student.name}
+                        </div>
                         <div className="text-[12px] text-gray-500">
                           {student.event} • {student.year}
                         </div>
@@ -183,7 +186,9 @@ export default function StudentAchievementsSection() {
                       <div className="font-bold text-lf-burgundy text-[13px]">
                         {student.position}
                       </div>
-                      <div className="text-[11px] text-gray-400">{student.branch}</div>
+                      <div className="text-[11px] text-gray-400">
+                        {student.branch}
+                      </div>
                     </div>
                   </div>
                 ))}

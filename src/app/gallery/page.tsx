@@ -3,7 +3,12 @@ import GalleryHeroSection from "@/components/gallery/GalleryHeroSection";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
 import JsonLd from "@/components/JsonLd";
 import { getGallery, getPage } from "@/lib/content";
-import { absoluteUrl, buildPageMetadata, heroHeadingTag, pageSchemas } from "@/lib/seo";
+import {
+  absoluteUrl,
+  buildPageMetadata,
+  heroHeadingTag,
+  pageSchemas,
+} from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const photos = await getGallery();

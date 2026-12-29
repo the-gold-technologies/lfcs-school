@@ -1,21 +1,36 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import EnquiryCTAButton from "../EnquiryCTAButton";
 import { sizedImage } from "@/lib/image";
 
-// Same card as the Start a School closing CTA, with the city's own heading and copy
+const BUTTON_CLASS =
+  "bg-lf-burgundy text-white pl-6 pr-2 py-2 rounded-full font-bold text-[15px] hover:bg-lf-burgundy-hover transition-all items-center justify-center gap-4 shadow-md hover:shadow-lg inline-flex w-max";
+
+// Same card as the Start a School closing CTA, with the page's own heading and copy (city pages
+// and blog posts). The button opens the Start a School enquiry form unless buttonHref is given.
 export default function CityCTASection({
   heading,
   text,
   buttonText,
+  buttonHref,
   contactEmail,
   bgImage,
 }: {
   heading: string;
   text: string;
   buttonText: string;
+  buttonHref?: string;
   contactEmail?: string;
   bgImage?: string;
 }) {
+  const buttonContent = (
+    <>
+      <span>{buttonText}</span>
+      <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
+        <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
+      </span>
+    </>
+  );
   return (
     <section className="py-12 md:py-20 bg-[#fdfdfc]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative lg:px-0">
@@ -25,14 +40,19 @@ export default function CityCTASection({
               <h3 className="font-serif text-[30px] sm:text-[34px] lg:text-[38px] font-semibold text-[#3f5333] leading-[1.35] mb-4">
                 {heading}
               </h3>
-              <p className="text-[15px] text-gray-600 leading-relaxed mb-6">{text}</p>
+              <p className="text-[15px] text-gray-600 leading-relaxed mb-6">
+                {text}
+              </p>
 
-              <EnquiryCTAButton className="bg-lf-burgundy text-white pl-6 pr-2 py-2 rounded-full font-bold text-[15px] hover:bg-lf-burgundy-hover transition-all items-center justify-center gap-4 shadow-md hover:shadow-lg inline-flex w-max">
-                <span>{buttonText}</span>
-                <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
-                  <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
-                </span>
-              </EnquiryCTAButton>
+              {buttonHref ? (
+                <Link href={buttonHref} className={BUTTON_CLASS}>
+                  {buttonContent}
+                </Link>
+              ) : (
+                <EnquiryCTAButton className={BUTTON_CLASS}>
+                  {buttonContent}
+                </EnquiryCTAButton>
+              )}
 
               {contactEmail && (
                 <p className="mt-5 text-[14px] text-gray-600">

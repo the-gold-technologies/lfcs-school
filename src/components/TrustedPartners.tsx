@@ -66,8 +66,8 @@ export default function TrustedPartners() {
               </span>
             </h2>
             <p className="text-gray-500 text-sm leading-relaxed max-w-sm">
-              We partner with industry leaders to provide our students and faculty with the best
-              resources, and opportunities.
+              We partner with industry leaders to provide our students and
+              faculty with the best resources, and opportunities.
             </p>
           </div>
 

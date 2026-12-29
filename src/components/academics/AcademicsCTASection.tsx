@@ -3,7 +3,11 @@ import Link from "next/link";
 import { splitAfterComma, type SectionContent } from "@/lib/content";
 import { sizedImage } from "@/lib/image";
 
-export default function AcademicsCTASection({ data }: { data: SectionContent }) {
+export default function AcademicsCTASection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   const [headLead, headRest] = splitAfterComma(data.heading);
   return (
     <section className="py-12 md:py-20 bg-[#fcfdfe]">
@@ -28,7 +32,10 @@ export default function AcademicsCTASection({ data }: { data: SectionContent }) 
               >
                 <span>{data.buttonText}</span>
                 <span className="bg-white rounded-full p-1.5 flex items-center justify-center">
-                  <ArrowRight className="w-4 h-4 text-lf-burgundy" strokeWidth={3} />
+                  <ArrowRight
+                    className="w-4 h-4 text-lf-burgundy"
+                    strokeWidth={3}
+                  />
                 </span>
               </Link>
             </div>

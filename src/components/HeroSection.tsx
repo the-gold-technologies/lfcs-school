@@ -85,13 +85,15 @@ export default function HeroSection({
               href={data.primaryCtaLink}
               className="bg-lf-burgundy text-white px-5 md:px-6 py-2.5 md:py-3 rounded-[16px] font-semibold hover:bg-lf-burgundy-hover transition-all flex items-center gap-2 text-sm md:text-base"
             >
-              {data.primaryCtaText} <ArrowRight className="w-4 h-4 md:w-5 md:h-5 text-lf-gold" />
+              {data.primaryCtaText}{" "}
+              <ArrowRight className="w-4 h-4 md:w-5 md:h-5 text-lf-gold" />
             </Link>
             <Link
               href={data.secondaryCtaLink}
               className="bg-transparent border border-lf-burgundy text-lf-burgundy px-5 md:px-6 py-2.5 md:py-3 rounded-[16px] font-semibold hover:bg-lf-burgundy/5 transition-all flex items-center gap-2 text-sm md:text-base"
             >
-              {data.secondaryCtaText} <GraduationCap className="w-4 h-4 md:w-5 md:h-5" />
+              {data.secondaryCtaText}{" "}
+              <GraduationCap className="w-4 h-4 md:w-5 md:h-5" />
             </Link>
           </div>
         </div>
@@ -106,13 +108,18 @@ export default function HeroSection({
           {stats.map(({ value, label }, i) => {
             const { Icon, color } = statIcons[i % statIcons.length];
             return (
-              <div key={label} className="flex flex-row gap-2 md:gap-4 items-start">
+              <div
+                key={label}
+                className="flex flex-row gap-2 md:gap-4 items-start"
+              >
                 <Icon
                   className={`w-7 h-7 md:w-11 md:h-11 ${color} mb-2 md:mb-3 shrink-0`}
                   strokeWidth={1.5}
                 />
                 <div>
-                  <div className="text-xl md:text-3xl font-medium text-[#0a192f]">{value}</div>
+                  <div className="text-xl md:text-3xl font-medium text-[#0a192f]">
+                    {value}
+                  </div>
                   <div className="text-[10px] md:text-xs font-medium text-gray-500 uppercase tracking-wide mt-0.5 md:mt-1">
                     {label}
                   </div>

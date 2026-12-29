@@ -10,15 +10,19 @@ const approachStyles = [
   { icon: Globe2, color: "#3b82f6", bgColor: "bg-[#eff6ff]" },
 ];
 
-export default function EducationalApproachSection({ data }: { data: SectionContent }) {
-  const approaches = (data.pillars as { title: string; desc: string; image: string }[]).map(
-    (p, i) => ({
-      ...approachStyles[i % approachStyles.length],
-      title: p.title,
-      desc: p.desc,
-      imgSrc: sizedImage(p.image, 600),
-    }),
-  );
+export default function EducationalApproachSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
+  const approaches = (
+    data.pillars as { title: string; desc: string; image: string }[]
+  ).map((p, i) => ({
+    ...approachStyles[i % approachStyles.length],
+    title: p.title,
+    desc: p.desc,
+    imgSrc: sizedImage(p.image, 600),
+  }));
 
   return (
     <section className="py-20 relative overflow-hidden">
@@ -64,12 +68,19 @@ export default function EducationalApproachSection({ data }: { data: SectionCont
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16 pb-12">
           {approaches.map((item, i) => (
-            <div key={i} className="relative flex flex-col items-center text-center group">
+            <div
+              key={i}
+              className="relative flex flex-col items-center text-center group"
+            >
               {/* Image Container with organic blob */}
               <div className="relative w-full z-10 pt-8">
                 {/* Overlapping Icon */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-14 bg-[#fefdfa] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.08)] z-20">
-                  <item.icon style={{ color: item.color }} className="w-6 h-6" strokeWidth={1.5} />
+                  <item.icon
+                    style={{ color: item.color }}
+                    className="w-6 h-6"
+                    strokeWidth={1.5}
+                  />
                 </div>
 
                 {/* Image */}
@@ -86,7 +97,9 @@ export default function EducationalApproachSection({ data }: { data: SectionCont
 
               {/* Text Content */}
               <div className="relative z-10 flex flex-col items-center mt-6">
-                <h3 className="font-bold text-[#3f5333] text-[17px] mb-2">{item.title}</h3>
+                <h3 className="font-bold text-[#3f5333] text-[17px] mb-2">
+                  {item.title}
+                </h3>
                 <p className="whitespace-pre-line text-gray-500 text-[13px] leading-relaxed max-w-[95%]">
                   {item.desc}
                 </p>

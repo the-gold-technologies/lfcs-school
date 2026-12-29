@@ -4,7 +4,11 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { SectionContent } from "@/lib/content";
 
-export default function StartSchoolFaqSection({ data }: { data: SectionContent }) {
+export default function StartSchoolFaqSection({
+  data,
+}: {
+  data: SectionContent;
+}) {
   const faqs = data.faqs as { q: string; a: string; note?: string }[];
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 

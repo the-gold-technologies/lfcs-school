@@ -2,7 +2,11 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { franchiseCityPath, type FranchiseCity } from "@/lib/content";
 
-export default function OtherCitiesSection({ cities }: { cities: FranchiseCity[] }) {
+export default function OtherCitiesSection({
+  cities,
+}: {
+  cities: FranchiseCity[];
+}) {
   if (!cities.length) return null;
   return (
     <section className="pb-16 md:pb-20 bg-[#fdfdfc]">

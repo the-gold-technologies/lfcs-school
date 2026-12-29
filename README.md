@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Little Flower Group of Schools — Website
 
-## Getting Started
+The public website for the Little Flower Group of Schools, live at [lfcsschools.com](https://lfcsschools.com). Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.
 
-First, run the development server:
+All content (page copy, images, menus, footer, SEO, news, city pages, blog posts) comes from the LFCS CMS (`cms-lfcs`). If the CMS can't be reached, the site renders the bundled copy in `src/content/cms-snapshot.json`.
+
+---
+
+## Pages
+
+| Route                                                                                    | Content                                                                                                                                                                  |
+| :--------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                                                                      | Home                                                                                                                                                                     |
+| `/about`, `/academics`, `/admissions`, `/experience`, `/gallery`, `/careers`, `/contact` | Static pages, edited under **Pages** in the CMS                                                                                                                          |
+| `/our-school`                                                                            | Campuses                                                                                                                                                                 |
+| `/news-&-events`                                                                         | News & events                                                                                                                                                            |
+| `/school-franchise`                                                                      | Start a School                                                                                                                                                           |
+| `/school-franchise/[city]`                                                               | One dynamic page per city ("School Franchise in Azamgarh", …), from **Franchise Cities** in the CMS. The cities also fill the **Start a School** dropdown in the header. |
+| `/blog`                                                                                  | Blog list. The heading is edited under **Pages → Blog** in the CMS.                                                                                                      |
+| `/blog/[slug]`                                                                           | One dynamic page per blog post, from **Blog** in the CMS. Only published posts whose publish date has passed are shown.                                                  |
+| `/sitemap.xml`, `/robots.txt`                                                            | Generated, including city pages and blog posts                                                                                                                           |
+
+Every page takes its SEO (title, description, canonical URL, Open Graph image, JSON-LD schema, noindex) from the CMS. Canonical URLs are built from `SITE_URL`.
+
+---
+
+## Getting started
+
+Requires Node.js 20+.
 
 ```bash
+npm install
+cp .env.example .env   # then fill in the values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Use `localhost`, not `127.0.0.1`: the dev server blocks its scripts on `127.0.0.1`, so the page loads but nothing is clickable.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable            | Purpose                                                                                                               |
+| :------------------ | :-------------------------------------------------------------------------------------------------------------------- |
+| `CMS_URL`           | Address of the CMS, e.g. `http://localhost:3001` locally. Without it the site uses the bundled snapshot.              |
+| `CMS_SHARED_SECRET` | Must match `CMS_SHARED_SECRET` in the CMS. Authorises cache refreshes and form submissions.                           |
+| `SITE_URL`          | Public address of this website (`https://lfcsschools.com`), used for canonical URLs, the sitemap and structured data. |
 
-## Learn More
+Never commit `.env`.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How content updates
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Pages fetch from the CMS and cache the result for up to an hour.
+- When something is saved in the CMS, it calls this site's `/api/revalidate` with `CMS_SHARED_SECRET`, and the affected pages refresh within seconds.
+- To refresh the bundled fallback copy from the CMS, run `node scripts/sync-cms-snapshot.mjs` with `CMS_URL` set.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Script                 | Purpose                            |
+| :--------------------- | :--------------------------------- |
+| `npm run dev`          | Development server                 |
+| `npm run build`        | Production build                   |
+| `npm run start`        | Serve the production build         |
+| `npm run lint`         | ESLint                             |
+| `npm run format`       | Format the project with Prettier   |
+| `npm run format:check` | Report files that aren't formatted |
+
+---
+
+## Deployment
+
+Pushing to `main` deploys to the VPS through GitHub Actions (`.github/workflows/deploy.yml`).
+
+When a change needs new CMS data (a new table or field), deploy the **CMS first**, then the website, so the website builds against the updated CMS.
+
+---
+
+## Project structure
+
+```text
+src/
+├── app/                  # Routes (see Pages above)
+├── components/           # Page sections, grouped by page (blog/, school-franchise/, news-&-events/, …)
+├── content/
+│   └── cms-snapshot.json # Fallback copy of the CMS content
+└── lib/
+    ├── cms.ts            # CMS fetch with cache tags
+    ├── content.ts        # Content helpers (pages, cities, blog posts, …)
+    ├── blogHtml.ts       # Prepares blog post HTML (heading ids for the contents list, image sizes)
+    └── seo.ts            # Metadata, canonical URLs and JSON-LD
+scripts/
+└── sync-cms-snapshot.mjs # Refreshes cms-snapshot.json from the CMS
+```
